@@ -96,7 +96,7 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>COMMAND CENTRE v8.4 PRO EXECUTIVE — KESELAMATAN BENDUNGAN TAILING, OPERASI PENAMBANGAN EMAS &amp; MANAJEMEN SITE PT BUMI SUKSESINDO TUJUH BUKIT</title>
+  <title>COMMAND CENTRE v9.0 PRO EXECUTIVE — KESELAMATAN BENDUNGAN TAILING, OPERASI PENAMBANGAN EMAS &amp; MANAJEMEN SITE PT BUMI SUKSESINDO TUJUH BUKIT</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -782,7 +782,7 @@ html,body{overflow-x:hidden;max-width:100%}
     </div>
   </header>
 
-  <!-- NAVIGATION TABS (15 TABS TOTAL - INCLUDING 5 NEW MODULES & EDITABLE TEAM) -->
+  <!-- NAVIGATION TABS (31 TAB - TERMASUK TAB 31 STABILITAS LERENG PRO) -->
   <nav class="w-full max-w-[99%] mx-auto px-2 sm:px-4 mt-2.5 no-print">
     <div class="flex flex-wrap gap-1.5 border-b border-slate-800 pb-2">
       <button onclick="switchTab('tabInfografis')" id="btnTabInfografis" class="tab-btn active px-3 py-1.5 rounded-lg text-xs font-mono font-bold border border-slate-700 text-slate-300 hover:text-white transition flex items-center gap-1.5">
@@ -886,6 +886,9 @@ html,body{overflow-x:hidden;max-width:100%}
  <i class="fa-solid fa-file-word text-sky-400"></i> 29. Ekspor Laporan Word</button>
       <button onclick="switchTab('tabSaboDam')" id="btnTabSaboDam" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border border-amber-500/80 text-amber-300 hover:text-white hover:bg-amber-950/80 transition flex items-center gap-1.5 bg-gradient-to-r from-amber-950/80 via-slate-900 to-rose-950/60 shadow-lg shadow-amber-500/10" title="Analisis Stabilitas Struktur Sabo Dam, Debris Flow & Tekanan Sedimen (SNI 2851:2015)">
         <i class="fa-solid fa-mountain-city text-amber-400"></i> 30. Sabo Dam &amp; Debris Flow Pro
+      </button>
+      <button onclick="switchTab('tabSlopeLereng')" id="btnTabSlopeLereng" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold border border-emerald-500/80 text-emerald-300 hover:text-white hover:bg-emerald-950/80 transition flex items-center gap-1.5 bg-gradient-to-r from-emerald-950/80 via-slate-900 to-cyan-950/60 shadow-lg shadow-emerald-500/10" title="Analisis Stabilitas Lereng: Bishop, Fellenius, Janbu, bidang gelincir kritis, MAT, beban puncak &amp; hujan (SNI 8460:2017)">
+        <i class="fa-solid fa-mountain text-emerald-400"></i> 31. Stabilitas Lereng Pro
       </button>
 
 
@@ -8734,6 +8737,315 @@ html,body{overflow-x:hidden;max-width:100%}
       </div>
 
     </section>
+
+    <!-- ==================== TAB 31: STABILITAS LERENG PRO ==================== -->
+    <section id="tabSlopeLereng" class="tab-pane hidden space-y-4 font-mono">
+
+      <!-- BANNER TAB 31 -->
+      <div class="cmd-card p-4 sm:p-5 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 border-2 border-emerald-500/60 bg-gradient-to-r from-[#051526] via-[#08203a] to-[#04101c] shadow-2xl relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 flex items-start sm:items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-400 to-cyan-400 flex items-center justify-center text-slate-950 text-2xl font-black shadow-lg shadow-emerald-500/30 shrink-0">
+            <i class="fa-solid fa-mountain"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap mb-0.5">
+              <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600 text-[10px] font-bold">
+                <i class="fa-solid fa-book mr-1"></i> SNI 8460:2017 GEOTEKNIK
+              </span>
+              <span class="px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-600 text-[10px] font-bold">
+                SNI 8064:2016 STABILITAS BENDUNGAN
+              </span>
+              <span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-600 text-[10px] font-bold">
+                GISTM 2020 TAILINGS
+              </span>
+            </div>
+            <h2 class="text-base sm:text-lg font-black tracking-wider text-white font-tech">
+              STABILITAS LERENG PRO · MULTI-LIFT, BERM, MAT &amp; BEBAN PUNCAK
+            </h2>
+            <p class="text-[10px] text-slate-400 font-mono">
+              Bidang Gelincir Kritis Otomatis · Bishop · Fellenius · Janbu · Pseudo-statik · Infiltrasi Hujan
+            </p>
+          </div>
+        </div>
+        <div class="relative z-10 flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+          <button type="button" onclick="sl31Preset('tsf')" class="px-2.5 py-1.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-500 text-emerald-300 font-bold transition">TSF Eksisting</button>
+          <button type="button" onclick="sl31Preset('sand')" class="px-2.5 py-1.5 rounded-xl bg-cyan-950 hover:bg-cyan-900 border border-cyan-500 text-cyan-300 font-bold transition">Tailing Kasar</button>
+          <button type="button" onclick="sl31Preset('soft')" class="px-2.5 py-1.5 rounded-xl bg-amber-950 hover:bg-amber-900 border border-amber-500 text-amber-300 font-bold transition">Lempung Lunak</button>
+          <button type="button" onclick="sl31Preset('rock')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold transition">Lereng Batuan</button>
+        </div>
+      </div>
+
+      <!-- 6 KARTU KPI -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono">
+        <div class="cmd-card p-3.5 border-l-4 border-l-emerald-500">
+          <div class="flex justify-between items-center text-[10px] text-slate-400 font-bold uppercase">
+            <span>① F Penentu</span><i class="fa-solid fa-crosshairs text-emerald-400"></i>
+          </div>
+          <div id="sl31KpiGov" class="text-xl sm:text-2xl font-tech font-black text-emerald-400 mt-0.5">--</div>
+          <span id="sl31KpiGovSub" class="text-[10px] text-slate-300 block">Mekanisme kritis</span>
+        </div>
+        <div class="cmd-card p-3.5 border-l-4 border-l-teal-500">
+          <div class="flex justify-between items-center text-[10px] text-slate-400 font-bold uppercase">
+            <span>② F Bishop</span><i class="fa-solid fa-shield-halved text-teal-400"></i>
+          </div>
+          <div id="sl31KpiBishop" class="text-xl sm:text-2xl font-tech font-black text-teal-300 mt-0.5">--</div>
+          <span id="sl31KpiBishopSub" class="text-[10px] text-slate-300 block">Rotasi, momen</span>
+        </div>
+        <div class="cmd-card p-3.5 border-l-4 border-l-cyan-500">
+          <div class="flex justify-between items-center text-[10px] text-slate-400 font-bold uppercase">
+            <span>③ F Fellenius</span><i class="fa-solid fa-circle-notch text-cyan-400"></i>
+          </div>
+          <div id="sl31KpiFellenius" class="text-xl sm:text-2xl font-tech font-black text-cyan-300 mt-0.5">--</div>
+          <span id="sl31KpiFelleniusSub" class="text-[10px] text-slate-300 block">Swedish circle</span>
+        </div>
+        <div class="cmd-card p-3.5 border-l-4 border-l-indigo-500">
+          <div class="flex justify-between items-center text-[10px] text-slate-400 font-bold uppercase">
+            <span>④ F Janbu</span><i class="fa-solid fa-diagram-project text-indigo-400"></i>
+          </div>
+          <div id="sl31KpiJanbu" class="text-xl sm:text-2xl font-tech font-black text-indigo-300 mt-0.5">--</div>
+          <span id="sl31KpiJanbuSub" class="text-[10px] text-slate-300 block">Kesetimbangan gaya</span>
+        </div>
+        <div class="cmd-card p-3.5 border-l-4 border-l-rose-500">
+          <div class="flex justify-between items-center text-[10px] text-slate-400 font-bold uppercase">
+            <span>⑤ Pseudo-statik</span><i class="fa-solid fa-earth-asia text-rose-400"></i>
+          </div>
+          <div id="sl31KpiKh" class="text-xl sm:text-2xl font-tech font-black text-rose-300 mt-0.5">--</div>
+          <span id="sl31KpiKhSub" class="text-[10px] text-slate-300 block">kh = 0,10</span>
+        </div>
+        <div class="cmd-card p-3.5 border-l-4 border-l-amber-500">
+          <div class="flex justify-between items-center text-[10px] text-slate-400 font-bold uppercase">
+            <span>⑥ Status Lereng</span><i class="fa-solid fa-traffic-light text-amber-400"></i>
+          </div>
+          <div id="sl31KpiStatus" class="text-lg sm:text-xl font-tech font-black text-amber-300 mt-0.5">--</div>
+          <span id="sl31KpiStatusSub" class="text-[10px] text-slate-300 block">Ambang SNI 8460 ≥ 1,50</span>
+        </div>
+      </div>
+
+      <!-- AREA KERJA: KANVAS + PANEL PARAMETER -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+
+        <!-- KOLOM KIRI: PENAMPANG -->
+        <div class="xl:col-span-8 space-y-3">
+          <div class="cmd-card p-3 relative overflow-hidden" id="sl31CvWrap">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-700 pb-2 mb-2">
+              <h3 class="text-xs font-black font-tech text-emerald-300 tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-ruler-combined"></i> PENAMPANG LERENG &amp; BIDANG GELINCIR KRITIS
+              </h3>
+              <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+                <button type="button" onclick="sl31Run()" id="sl31RunBtn" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-slate-950 font-black flex items-center gap-1.5 shadow-lg shadow-emerald-500/20">
+                  <i class="fa-solid fa-play"></i> RUN ANALISIS
+                </button>
+                <button type="button" onclick="sl31Recalc(true)" class="px-2.5 py-1.5 rounded-lg bg-cyan-950 hover:bg-cyan-900 border border-cyan-500 text-cyan-300 font-bold" title="Hitung ulang bidang gelincir kritis">
+                  <i class="fa-solid fa-magnifying-glass"></i> CARI KRITIS
+                </button>
+                <button type="button" onclick="sl31Reset()" class="px-2.5 py-1.5 rounded-lg bg-rose-950 hover:bg-rose-900 border border-rose-500 text-rose-300 font-bold">
+                  <i class="fa-solid fa-rotate-left"></i> RESET
+                </button>
+                <button type="button" onclick="sl31PNG()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold">
+                  <i class="fa-solid fa-image"></i> PNG
+                </button>
+                <button type="button" onclick="sl31Word()" class="px-2.5 py-1.5 rounded-lg bg-blue-950 hover:bg-blue-900 border border-blue-500 text-blue-200 font-bold">
+                  <i class="fa-solid fa-file-word"></i> WORD
+                </button>
+              </div>
+            </div>
+            <canvas id="sl31Canvas" width="1200" height="450" class="w-full h-auto rounded-xl border border-slate-700 bg-[#04101c]"></canvas>
+            <div class="flex flex-wrap items-center gap-2 mt-2 text-[9px] text-slate-400">
+              <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span> Bidang kritis</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-amber-400/60 inline-block"></span> Kandidat</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-1 bg-sky-400 inline-block"></span> Muka air tanah</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-1 bg-rose-400 inline-block"></span> Beban puncak q</span>
+              <span class="ml-auto" id="sl31CvNote">Penampang multi-lift dengan berm</span>
+            </div>
+          </div>
+
+          <!-- HASIL & 10 KRITERIA -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div class="cmd-card p-3.5">
+              <h3 class="text-xs font-black font-tech text-cyan-300 tracking-wider mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-list-check"></i> PENILAIAN SEPULUH KRITERIA
+              </h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-[10px]">
+                  <thead>
+                    <tr class="text-slate-400 border-b border-slate-700">
+                      <th class="text-left py-1">Kriteria</th>
+                      <th class="text-right py-1">Nilai</th>
+                      <th class="text-right py-1">Syarat</th>
+                      <th class="text-center py-1">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sl31CritBody" class="text-slate-300"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="cmd-card p-3.5 space-y-2">
+              <h3 class="text-xs font-black font-tech text-amber-300 tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-gauge-high"></i> RINGKASAN BIDANG KRITIS
+              </h3>
+              <div class="grid grid-cols-2 gap-2 text-[10px]">
+                <div class="p-2 rounded-lg bg-slate-950 border border-slate-800">
+                  <span class="text-slate-400 block">Pusat lingkaran</span>
+                  <span id="sl31CritC" class="text-cyan-300 font-bold">--</span>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-950 border border-slate-800">
+                  <span class="text-slate-400 block">Jari-jari R</span>
+                  <span id="sl31CritR" class="text-cyan-300 font-bold">--</span>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-950 border border-slate-800">
+                  <span class="text-slate-400 block">Titik masuk / keluar</span>
+                  <span id="sl31CritXE" class="text-emerald-300 font-bold">--</span>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-950 border border-slate-800">
+                  <span class="text-slate-400 block">Kedalaman maksimum</span>
+                  <span id="sl31CritDepth" class="text-amber-300 font-bold">--</span>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-950 border border-slate-800">
+                  <span class="text-slate-400 block">Jumlah irisan</span>
+                  <span id="sl31CritSlices" class="text-slate-200 font-bold">--</span>
+                </div>
+                <div class="p-2 rounded-lg bg-slate-950 border border-slate-800">
+                  <span class="text-slate-400 block">F cadangan (selisih)</span>
+                  <span id="sl31CritMargin" class="text-slate-200 font-bold">--</span>
+                </div>
+              </div>
+              <div id="sl31CritBar" class="h-2 rounded-full bg-slate-800 overflow-hidden mt-1">
+                <div id="sl31CritBarFill" class="h-full bg-emerald-500 transition-all" style="width:0%"></div>
+              </div>
+              <p id="sl31CritVerdict" class="text-[10px] text-slate-400 leading-relaxed">Menunggu perhitungan.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: PARAMETER -->
+        <div class="xl:col-span-4 space-y-3">
+          <div class="cmd-card p-3.5">
+            <h3 class="text-xs font-black font-tech text-emerald-300 tracking-wider mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-sliders"></i> PARAMETER GEOMETRI &amp; BEBAN
+            </h3>
+            <div class="space-y-2.5 text-[10px]">
+              <div>
+                <div class="flex justify-between text-slate-300"><span>Tinggi lereng H</span><span id="sl31VH" class="text-emerald-300 font-bold">26 m</span></div>
+                <input type="range" id="sl31InpH" min="8" max="60" step="1" value="26" oninput="sl31Set('H',this.value)" class="w-full accent-emerald-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-300"><span>Sudut lereng β</span><span id="sl31VBeta" class="text-emerald-300 font-bold">28°</span></div>
+                <input type="range" id="sl31InpBeta" min="8" max="55" step="0.5" value="28" oninput="sl31Set('beta',this.value)" class="w-full accent-emerald-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-300"><span>Jumlah lift</span><span id="sl31VNLift" class="text-cyan-300 font-bold">3</span></div>
+                <input type="range" id="sl31InpNLift" min="1" max="6" step="1" value="3" oninput="sl31Set('nLift',this.value)" class="w-full accent-cyan-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-300"><span>Lebar berm</span><span id="sl31VBerm" class="text-cyan-300 font-bold">8 m</span></div>
+                <input type="range" id="sl31InpBerm" min="0" max="18" step="0.5" value="8" oninput="sl31Set('bermW',this.value)" class="w-full accent-cyan-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-300"><span>Muka air tanah (rasio H)</span><span id="sl31VWt" class="text-sky-300 font-bold">0,62</span></div>
+                <input type="range" id="sl31InpWt" min="0" max="1" step="0.01" value="0.62" oninput="sl31Set('wt',this.value)" class="w-full accent-sky-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <span class="text-slate-300 block mb-1">Model pori</span>
+                  <select id="sl31InpPore" onchange="sl31Set('pore',this.value)" class="w-full bg-slate-950 border border-sky-500/60 rounded-lg p-1.5 text-[10px] text-white outline-none focus:border-amber-400 cursor-pointer">
+                    <option value="ru">r_u (rasio pori)</option>
+                    <option value="phreatic">Muka air bebas</option>
+                  </select>
+                </div>
+                <div>
+                  <div class="flex justify-between text-slate-300"><span>r_u</span><span id="sl31VRu" class="text-sky-300 font-bold">0,22</span></div>
+                  <input type="range" id="sl31InpRu" min="0" max="0.6" step="0.01" value="0.22" oninput="sl31Set('ru',this.value)" class="w-full accent-sky-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg mt-2">
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-300"><span>Beban puncak q</span><span id="sl31VQ" class="text-rose-300 font-bold">60 kPa</span></div>
+                <input type="range" id="sl31InpQ" min="0" max="400" step="5" value="60" oninput="sl31Set('q',this.value)" class="w-full accent-rose-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-300"><span>Lebar tapak beban B (0 = merata)</span><span id="sl31VQB" class="text-rose-300 font-bold">0 m</span></div>
+                <input type="range" id="sl31InpQB" min="0" max="40" step="1" value="0" oninput="sl31Set('qB',this.value)" class="w-full accent-rose-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-300"><span>Koefisien gempa k_h</span><span id="sl31VKh" class="text-amber-300 font-bold">0,10</span></div>
+                <input type="range" id="sl31InpKh" min="0" max="0.30" step="0.01" value="0.10" oninput="sl31Set('kh',this.value)" class="w-full accent-amber-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-300"><span>Intensitas hujan</span><span id="sl31VRain" class="text-blue-300 font-bold">0 mm/jam</span></div>
+                <input type="range" id="sl31InpRain" min="0" max="150" step="5" value="0" oninput="sl31Set('rainI',this.value)" class="w-full accent-blue-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-300"><span>Durasi hujan</span><span id="sl31VRainDur" class="text-blue-300 font-bold">6 jam</span></div>
+                <input type="range" id="sl31InpRainDur" min="0.5" max="24" step="0.5" value="6" oninput="sl31Set('rainDur',this.value)" class="w-full accent-blue-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
+              </div>
+            </div>
+          </div>
+
+          <div class="cmd-card p-3.5">
+            <h3 class="text-xs font-black font-tech text-amber-300 tracking-wider mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-layer-group"></i> LAPISAN &amp; KUAT GESER
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-[9px]">
+                <thead>
+                  <tr class="text-slate-400 border-b border-slate-700">
+                    <th class="text-left py-1">Lapisan</th>
+                    <th class="py-1">t (m)</th>
+                    <th class="py-1">γ</th>
+                    <th class="py-1">c′</th>
+                    <th class="py-1">φ′</th>
+                  </tr>
+                </thead>
+                <tbody id="sl31LayBody"></tbody>
+              </table>
+            </div>
+            <p class="text-[9px] text-slate-500 mt-1.5">Ketik nilai lalu tekan Enter. t = 999 berarti lapisan dasar (tak terbatas).</p>
+          </div>
+
+          <div class="cmd-card p-3.5">
+            <h3 class="text-xs font-black font-tech text-cyan-300 tracking-wider mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-chart-simple"></i> PENGARUH HUJAN &amp; BEBAN
+            </h3>
+            <div class="space-y-1.5 text-[10px]">
+              <div class="flex justify-between"><span class="text-slate-400">Infiltrasi efektif Ie</span><span id="sl31MtrIe" class="text-blue-300 font-bold">0 mm/jam</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Kenaikan muka air Δh</span><span id="sl31MtrDh" class="text-blue-300 font-bold">0,00 m</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">r_u efektif</span><span id="sl31MtrRu" class="text-sky-300 font-bold">0,22</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">F kering (tanpa hujan)</span><span id="sl31MtrDry" class="text-emerald-300 font-bold">--</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">ΔF akibat hujan</span><span id="sl31MtrDf" class="text-amber-300 font-bold">--</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">F dangkal (infinite slope)</span><span id="sl31MtrShallow" class="text-amber-300 font-bold">--</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Sudut lereng keseluruhan</span><span id="sl31MtrOverall" class="text-slate-200 font-bold">--</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RISALAH TEKNIS, SARAN, KESIMPULAN -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="cmd-card p-3.5 lg:col-span-2">
+          <h3 class="text-xs font-black font-tech text-emerald-300 tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-file-lines"></i> RISALAH TEKNIS STABILITAS LERENG
+          </h3>
+          <div id="sl31Risalah" class="text-[11px] text-slate-300 leading-relaxed space-y-2"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="cmd-card p-3.5 border-l-4 border-l-amber-500">
+            <h3 class="text-xs font-black font-tech text-amber-300 tracking-wider mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-screwdriver-wrench"></i> SARAN TEKNIS
+            </h3>
+            <ol id="sl31Saran" class="text-[10px] text-slate-300 space-y-1.5 list-decimal list-inside"></ol>
+          </div>
+          <div class="cmd-card p-3.5 border-l-4 border-l-emerald-500">
+            <h3 class="text-xs font-black font-tech text-emerald-300 tracking-wider mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-flag-checkered"></i> KESIMPULAN
+            </h3>
+            <p id="sl31Kesimpulan" class="text-[10px] text-slate-300 leading-relaxed">Menunggu perhitungan.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
 </main>
   <!-- FLOATING CHATBOT DRAWER (QUICK ACCESS AI) -->
   <div id="chatDrawer" class="chat-drawer closed fixed bottom-4 right-4 z-50 w-[95vw] sm:w-[390px] bg-slate-900 border border-amber-500/60 rounded-2xl shadow-2xl overflow-hidden font-mono flex flex-col no-print">
@@ -11296,6 +11608,9 @@ if (tabId === 'tabQaqc') {
     }
     if (tabId === 'tabSiteAssistant') {
       setTimeout(() => { renderSiteTasks(); }, 100);
+    }
+    if (tabId === 'tabSlopeLereng') {
+      setTimeout(() => { if (typeof sl31Init === 'function') sl31Init(); if (typeof sl31Recalc === 'function') sl31Recalc(false); }, 120);
     }
   }
 
@@ -18398,7 +18713,7 @@ function buildReportHtml(r){
   +'<table width="100%" border="0" cellpadding="0" cellspacing="0"><tr>'
   +'<td width="60" bgcolor="'+a+'" style="color:#fff;font-family:Arial;font-weight:bold;font-size:22pt;text-align:center;padding:10px;">'+r.n+'</td>'
   +'<td style="border-bottom:3px solid '+a+';padding:6px 10px;">'
-  +'<div style="font-family:Arial;font-size:8pt;color:#64748B;letter-spacing:2px;">PT BUMI SUKSESINDO &mdash; MERDEKA COPPER GOLD &bull; COMMAND CENTRE v8.4 PRO</div>'
+  +'<div style="font-family:Arial;font-size:8pt;color:#64748B;letter-spacing:2px;">PT BUMI SUKSESINDO &mdash; MERDEKA COPPER GOLD &bull; COMMAND CENTRE v9.0 PRO</div>'
   +'<div style="font-family:Arial;font-size:15pt;font-weight:bold;color:#0F172A;letter-spacing:1px;">'+esc(r.title)+'</div>'
   +'<div style="font-family:Arial;font-size:8.5pt;color:#475569;">Laporan Teknis Tab '+r.n+' &bull; Dicetak: '+nowStr()+' &bull; Proyek Emas Tujuh Bukit, Banyuwangi</div>'
   +'</td></tr></table>'
@@ -18413,7 +18728,7 @@ function buildReportHtml(r){
   +'<table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin:6px 0;"><tr><td bgcolor="#ECFDF5" style="border:1px solid #A7F3D0;border-left:5px solid #059669;padding:10px 12px;font-family:Arial;font-size:10.5pt;line-height:1.5;color:#064E3B;text-align:justify;">'+esc(r.kesimpulan)+'</td></tr></table>'
   +'<table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin-top:22px;"><tr><td style="border-top:2px solid '+a+';padding:8px 0;font-family:Arial;font-size:8.5pt;color:#475569;">'
   +'<b>Ir. Mohamad Hartadi</b> &mdash; Geotech Lead / Developer Aplikasi &bull; Blog: <a href="https://newbieonline7.blogspot.com">newbieonline7.blogspot.com</a> &bull; WA: 0822-3103-6047<br/>'
-  +'Dokumen dihasilkan otomatis oleh Command Centre v8.4 &mdash; Ekspor Laporan Word Tab 01-28. Untuk keputusan teknis final selalu rujuk Engineer of Record (EoR).'
+  +'Dokumen dihasilkan otomatis oleh Command Centre v9.0 &mdash; Ekspor Laporan Word Tab 01-31. Untuk keputusan teknis final selalu rujuk Engineer of Record (EoR).'
   +'</td></tr></table>'
   +'</body></html>';
 }
@@ -18948,5 +19263,1334 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=docum
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
-</script></body>
+</script>
+<script>
+/* =========================================================================
+   TAB 31 · STABILITAS LERENG PRO
+   Mesin: geometri multi-lift & berm, Bishop, Fellenius, Janbu, pseudo-statik,
+   infiltrasi hujan, bidang gelincir kritis otomatis + animasi pemindaian.
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  const DEG = Math.PI / 180;
+  const GW = 9.81;
+  const SL31_MIND = 0.20;
+
+  const SL31_DEF = {
+    H: 26, beta: 26, nLift: 3, bermW: 10, crest: 26, toe: 26,
+    q: 50, qB: 0, qXo: 0,
+    pore: 'ru', ru: 0.20, wt: 0.62, kh: 0.10, slices: 40,
+    rainI: 0, rainDur: 6, rainK: 0.50, ne: 0.15,
+    layers: [
+      { name: 'Tailing halus (beach / slime)', t: 6, g: 18.0, c: 10, phi: 30 },
+      { name: 'Tailing kasar (cycloned sand)', t: 16, g: 19.5, c: 15, phi: 35 },
+      { name: 'Fondasi residu / batuan dasar', t: 999, g: 21.5, c: 50, phi: 34 }
+    ]
+  };
+
+  const SL31_PRESETS = {
+    tsf: JSON.parse(JSON.stringify(SL31_DEF)),
+    sand: {
+      H: 32, beta: 26, nLift: 4, bermW: 10, crest: 28, toe: 28,
+      q: 40, qB: 0, qXo: 0, pore: 'phreatic', ru: 0.15, wt: 0.45, kh: 0.12, slices: 40,
+      rainI: 0, rainDur: 6, rainK: 0.5, ne: 0.15,
+      layers: [
+        { name: 'Tailing kasar (cycloned sand)', t: 22, g: 19.8, c: 14, phi: 36 },
+        { name: 'Tailing halus (beach / slime)', t: 10, g: 18.2, c: 6, phi: 28 },
+        { name: 'Fondasi residu / batuan dasar', t: 999, g: 21.5, c: 50, phi: 34 }
+      ]
+    },
+    soft: {
+      H: 14, beta: 34, nLift: 2, bermW: 4, crest: 22, toe: 22,
+      q: 90, qB: 0, qXo: 0, pore: 'ru', ru: 0.45, wt: 0.85, kh: 0.05, slices: 40,
+      rainI: 30, rainDur: 6, rainK: 0.5, ne: 0.15,
+      layers: [
+        { name: 'Slime / lempung lunak jenuh', t: 999, g: 17.0, c: 18, phi: 6 },
+        { name: 'Lapisan antara', t: 0, g: 18, c: 10, phi: 12 },
+        { name: 'Batuan dasar', t: 0, g: 22, c: 60, phi: 34 }
+      ]
+    },
+    rock: {
+      H: 40, beta: 48, nLift: 3, bermW: 5, crest: 18, toe: 18,
+      q: 120, qB: 0, qXo: 0, pore: 'phreatic', ru: 0.05, wt: 0.15, kh: 0.20, slices: 40,
+      rainI: 0, rainDur: 6, rainK: 0.5, ne: 0.15,
+      layers: [
+        { name: 'Batuan terkekar (J1/J2)', t: 16, g: 24.0, c: 80, phi: 33 },
+        { name: 'Batuan segar', t: 999, g: 26.0, c: 250, phi: 45 },
+        { name: 'Batuan dasar dalam', t: 0, g: 26, c: 300, phi: 46 }
+      ]
+    }
+  };
+
+  let SL31 = JSON.parse(JSON.stringify(SL31_DEF));
+  let SL31GEO = null, SL31RES = null, SL31CAND = [], SL31PROJ = null;
+  let SL31ANIM = null, SL31HIDE = false, SL31T = null;
+
+  /* ------------------------------- GEOMETRI ------------------------------- */
+  function sl31Geo(st) {
+    const n = Math.max(1, Math.round(st.nLift));
+    const bermDrop = n > 1 ? st.bermW * Math.tan(2 * DEG) : 0;
+    let hL = st.H / n;
+    if (!isFinite(hL) || hL < 0.3) hL = st.H / n;
+    const dropEff = Math.min(bermDrop, hL * 0.55);
+
+    const pts = [{ x: 0, y: st.H }, { x: st.crest, y: st.H }];
+    let x = st.crest, y = st.H;
+    const lifts = [];
+    for (let i = 1; i <= n; i++) {
+      const x0 = x, y0 = y;
+      const rise = (i < n) ? (hL - dropEff) : hL;
+      const run = rise / Math.tan(Math.max(3, st.beta) * DEG);
+      x += run; y -= rise;
+      pts.push({ x: x, y: y });
+      lifts.push({ i: i, yBase: y, yTop: y0, xBase: x, xTop: x0, h: rise, bermW: i < n ? st.bermW : 0 });
+      if (i < n && st.bermW > 0) { x += st.bermW; y -= dropEff; pts.push({ x: x, y: y }); }
+    }
+    const toeX = x, toeY = y;
+    pts.push({ x: toeX + st.toe, y: toeY });
+
+    const dy = -toeY;
+    pts.forEach(function (p) { p.y += dy; });
+    lifts.forEach(function (l) { l.yBase += dy; l.yTop += dy; });
+    const crestY = st.H + dy;
+
+    return {
+      pts: pts, H: crestY, crestX: st.crest, crestY: crestY, toeX: toeX, toeY: 0,
+      totalRun: toeX + st.toe, n: n, hL: hL,
+      runFace: (hL - dropEff) / Math.tan(Math.max(3, st.beta) * DEG),
+      bermDrop: dropEff,
+      overallBeta: Math.atan2(crestY, Math.max(0.01, toeX - st.crest)) / DEG,
+      lifts: lifts, rightEnd: toeX + st.toe, st: st
+    };
+  }
+
+  function sl31GroundY(x, geo) {
+    const p = geo.pts;
+    if (x <= p[0].x) return p[0].y;
+    for (let i = 0; i < p.length - 1; i++) {
+      if (x >= p[i].x && x <= p[i + 1].x) {
+        const t = (x - p[i].x) / Math.max(1e-9, p[i + 1].x - p[i].x);
+        return p[i].y + t * (p[i + 1].y - p[i].y);
+      }
+    }
+    return p[p.length - 1].y;
+  }
+
+  function sl31LayerAt(y, geo) {
+    const st = geo.st;
+    let depth = geo.crestY - y, acc = 0;
+    for (let i = 0; i < st.layers.length; i++) {
+      const L = st.layers[i];
+      if (L.t <= 0) continue;
+      if (depth <= acc + L.t) return L;
+      acc += L.t;
+    }
+    for (let i = st.layers.length - 1; i >= 0; i--) if (st.layers[i].t > 0) return st.layers[i];
+    return st.layers[0];
+  }
+
+  function sl31GammaAt(y, geo) { return sl31LayerAt(y, geo).g; }
+
+  /* ------------------------------- HUJAN / MAT ---------------------------- */
+  function sl31Rain(st, geo) {
+    const I = st.rainI || 0, dur = st.rainDur || 0, k = st.rainK || 0;
+    const Ie = I * k;
+    const depth = Ie * dur / 1000;
+    const dH = depth / Math.max(0.02, st.ne || 0.15);
+    const H = geo ? geo.H : st.H;
+    const gAvg = (st.layers && st.layers[0] && st.layers[0].g) ? st.layers[0].g : 18;
+    const dRu = (dH / Math.max(1, H)) * (GW / Math.max(10, gAvg));
+    const ruEff = Math.min(0.62, (st.ru || 0) + dRu);
+    const wtEff = Math.min(0.98, (st.wt || 0) + dH / Math.max(1, H));
+    return { Ie: Ie, depth: depth, dH: dH, dRu: dRu, ruEff: ruEff, wtEff: wtEff, H: H };
+  }
+
+  function sl31WtY(x, geo, st) {
+    const r = sl31Rain(st, geo);
+    if (st.pore === 'phreatic') {
+      if (r.wtEff <= 0.001) return -1e6;
+      const level = r.wtEff * geo.crestY;
+      // muka air bebas tidak boleh berada di atas permukaan tanah: di luar
+      // zona jenuh, garis MAT mengikuti permukaan lereng sehingga tekanan
+      // pori nol (mis. di kaki lereng yang kering).
+      return Math.min(level, sl31GroundY(x, geo) - 0.02);
+    }
+    // mode r_u: garis MAT hanya indikatif (dari rasio ekuivalen)
+    return Math.min((st.wt || 0) * geo.crestY, sl31GroundY(x, geo) - 0.02);
+  }
+
+  /* ------------------------------- IRISAN --------------------------------- */
+  function sl31SlipY(x, xc, yc, R) {
+    const dx = x - xc, q = R * R - dx * dx;
+    if (q <= 0) return yc;
+    return yc - Math.sqrt(q);
+  }
+
+  function sl31CircleInterval(xc, yc, R, geo) {
+    const x0 = xc - R, x1 = xc + R, NS = 240;
+    let best = -1, bestF = -1e9;
+    const inside = [];
+    for (let i = 0; i <= NS; i++) {
+      const x = x0 + (x1 - x0) * i / NS;
+      const f = sl31GroundY(x, geo) - sl31SlipY(x, xc, yc, R);
+      inside.push(f > 0);
+      if (f > bestF) { bestF = f; best = i; }
+    }
+    if (best < 0 || bestF <= 0) return null;
+    let a = best, b = best;
+    while (a > 0 && inside[a - 1]) a--;
+    while (b < NS && inside[b + 1]) b++;
+    const xe = x0 + (x1 - x0) * a / NS;
+    const xx = x0 + (x1 - x0) * b / NS;
+    if (xx - xe < 1e-6) return null;
+    return { xEntry: xe, xExit: xx };
+  }
+
+  function sl31SliceModel(geo, xc, yc, R, N, st) {
+    const iv = sl31CircleInterval(xc, yc, R, geo);
+    if (!iv) return null;
+    const xEntry = iv.xEntry, xExit = iv.xExit;
+    const b = (xExit - xEntry) / N;
+    const rain = sl31Rain(st, geo);
+    const slices = [];
+    let sumWsin = 0, sumW = 0, maxDepth = 0;
+
+    for (let i = 0; i < N; i++) {
+      const xa = xEntry + i * b, xb = xa + b, xm = (xa + xb) / 2;
+      const yTop = sl31GroundY(xm, geo);
+      const yBot = sl31SlipY(xm, xc, yc, R);
+      const h = yTop - yBot;
+      if (h <= 1e-4) continue;
+
+      let gSum = 0;
+      const sub = 6;
+      for (let k = 0; k < sub; k++) {
+        const yy = yBot + (yTop - yBot) * (k + 0.5) / sub;
+        gSum += sl31GammaAt(yy, geo);
+      }
+      const gAvg = gSum / sub;
+
+      let qS = st.q;
+      if (st.qB > 0) {
+        const q0 = geo.crestX + (st.qXo || 0), q1 = q0 + st.qB;
+        qS = (xm >= q0 && xm <= q1) ? st.q : 0;
+      }
+      const W = gAvg * h * b + qS * b;
+      const alpha = Math.asin(Math.max(-0.999, Math.min(0.999, (xc - xm) / R)));
+      const Lb = b / Math.cos(alpha);
+      const lay = sl31LayerAt(yBot, geo);
+
+      let u = 0;
+      if (st.pore === 'ru') u = rain.ruEff * gAvg * h;
+      else u = Math.max(0, sl31WtY(xm, geo, st) - yBot) * GW;
+
+      if (h > maxDepth) maxDepth = h;
+      slices.push({ i: i + 1, x: xm, b: b, h: h, W: W, alpha: alpha, c: lay.c, phi: lay.phi, u: u, L: Lb, yBot: yBot, yTop: yTop, g: gAvg });
+      sumWsin += W * Math.sin(alpha);
+      sumW += W;
+    }
+    if (!slices.length) return null;
+    return { slices: slices, xEntry: xEntry, xExit: xExit, sumWsin: sumWsin, sumW: sumW, R: R, xc: xc, yc: yc, maxDepth: maxDepth };
+  }
+
+  /* ------------------------------- METODE --------------------------------- */
+  function sl31Fellenius(m, kh) {
+    let num = 0, den = 0;
+    kh = kh || 0;
+    for (let i = 0; i < m.slices.length; i++) {
+      const s = m.slices[i];
+      const Nf = s.W * Math.cos(s.alpha) - kh * s.W * Math.sin(s.alpha);
+      num += s.c * s.L + Math.max(0, Nf - s.u * s.L) * Math.tan(s.phi * DEG);
+      den += s.W * Math.sin(s.alpha) + kh * s.W * Math.cos(s.alpha);
+    }
+    if (Math.abs(den) < 1e-9) return 1e9;
+    return num / den;
+  }
+
+  function sl31Bishop(m, kh) {
+    kh = kh || 0;
+    let den = 0;
+    for (let i = 0; i < m.slices.length; i++) {
+      const s = m.slices[i];
+      den += s.W * Math.sin(s.alpha) + kh * s.W * Math.cos(s.alpha);
+    }
+    if (Math.abs(den) < 1e-9) return 1e9;
+    let F = 1.0;
+    for (let it = 0; it < 80; it++) {
+      let num = 0;
+      for (let i = 0; i < m.slices.length; i++) {
+        const s = m.slices[i];
+        const ma = Math.cos(s.alpha) + (Math.sin(s.alpha) * Math.tan(s.phi * DEG)) / F;
+        if (Math.abs(ma) < 1e-6) continue;
+        num += (s.c * s.b + Math.max(0, s.W - s.u * s.b) * Math.tan(s.phi * DEG)) / ma;
+      }
+      const Fn = num / den;
+      if (!isFinite(Fn) || Fn <= 0) return 1e9;
+      if (Math.abs(Fn - F) < 1e-6) { F = Fn; break; }
+      F = Fn;
+    }
+    return F;
+  }
+
+  function sl31Janbu(m, kh) {
+    kh = kh || 0;
+    let den = 0;
+    for (let i = 0; i < m.slices.length; i++) {
+      const s = m.slices[i];
+      den += s.W * Math.tan(s.alpha) + kh * s.W;
+    }
+    if (Math.abs(den) < 1e-9) return 1e9;
+    let F = 1.0;
+    for (let it = 0; it < 80; it++) {
+      let num = 0;
+      for (let i = 0; i < m.slices.length; i++) {
+        const s = m.slices[i];
+        const ca = Math.cos(s.alpha);
+        const na = ca * ca * (1 + Math.tan(s.alpha) * Math.tan(s.phi * DEG) / F);
+        if (Math.abs(na) < 1e-6) continue;
+        num += (s.c * s.b + Math.max(0, s.W - s.u * s.b) * Math.tan(s.phi * DEG)) / na;
+      }
+      const Fn = num / den;
+      if (!isFinite(Fn) || Fn <= 0) return 1e9;
+      if (Math.abs(Fn - F) < 1e-6) { F = Fn; break; }
+      F = Fn;
+    }
+    return F;
+  }
+
+  /* --------------------------- PENCARIAN KRITIS --------------------------- */
+  function sl31Eval(geo, xc, yc, R, N, st) {
+    const m = sl31SliceModel(geo, xc, yc, R, N, st);
+    if (!m) return null;
+    const H = geo.H;
+    const faceLen = geo.toeX - geo.crestX;
+    if (m.xExit - m.xEntry < 0.18 * H) return null;
+
+    let crossesFace = false;
+    for (let k = 0; k <= 24; k++) {
+      const xf = geo.crestX + faceLen * k / 24;
+      if (sl31SlipY(xf, m.xc, m.yc, m.R) < sl31GroundY(xf, geo) - 1e-6) { crossesFace = true; break; }
+    }
+    if (!crossesFace) return null;
+    if (m.xEntry > geo.toeX + 0.15 * faceLen) return null;
+    if (m.xExit < geo.crestX - 0.15 * faceLen) return null;
+    // titik terendah busur (x = xc) harus berada di dalam interval longsor,
+    // supaya yang dinilai adalah longsor rotasi sungguhan, bukan serpihan
+    // dangkal di muka lereng (mekanisme itu dinilai terpisah dengan
+    // pendekatan infinite slope).
+    if (xc <= m.xEntry + 0.02 * H || xc >= m.xExit - 0.02 * H) return null;
+    if (m.maxDepth < SL31_MIND * H) return null;
+    if (m.sumWsin < 0.02 * Math.max(1e-6, m.sumW)) return null;
+
+    const F = sl31Bishop(m, 0);
+    if (!isFinite(F) || F > 30) return null;
+    return { m: m, F: F };
+  }
+
+  function sl31Refine(geo, best, passes, N, st) {
+    let cur = best;
+    let span = 0.30 * geo.H, spanY = 0.30 * geo.H, spanR = 0.30 * geo.H;
+    for (let p = 0; p < passes; p++) {
+      const cx = cur.xc, cy = cur.yc, cr = cur.R;
+      for (let a = -2; a <= 2; a++) {
+        for (let b2 = -2; b2 <= 2; b2++) {
+          for (let c2 = -2; c2 <= 2; c2++) {
+            const xc = cx + a * span / 2, yc = cy + b2 * spanY / 2, R = cr + c2 * spanR / 2;
+            if (R < 0.15 * geo.H) continue;
+            const e = sl31Eval(geo, xc, yc, R, N, st);
+            if (e && e.F < cur.F) cur = { m: e.m, F: e.F, xc: xc, yc: yc, R: R };
+          }
+        }
+      }
+      span /= 2.2; spanY /= 2.2; spanR /= 2.2;
+    }
+    return cur;
+  }
+
+  function sl31Search(geo, st, collect) {
+    const H = geo.H;
+    const N = 22;
+    const xLo = -0.35 * H, xHi = geo.rightEnd + 0.25 * H;
+    const yLo = 0.25 * H, yHi = 2.6 * H;
+    const nx = 13, ny = 11, nr = 11;
+    const pool = [], cands = [];
+    let counter = 0;
+
+    for (let i = 0; i < nx; i++) {
+      const xc = xLo + (xHi - xLo) * i / (nx - 1);
+      for (let j = 0; j < ny; j++) {
+        const yc = yLo + (yHi - yLo) * j / (ny - 1);
+        for (let k = 0; k < nr; k++) {
+          const R = 0.35 * H + (2.6 * H - 0.35 * H) * k / (nr - 1);
+          const e = sl31Eval(geo, xc, yc, R, N, st);
+          if (!e) continue;
+          counter++;
+          pool.push({ m: e.m, F: e.F, xc: xc, yc: yc, R: R });
+          if (collect && (counter % 4 === 0) && cands.length < 240) cands.push({ xc: xc, yc: yc, R: R, F: e.F });
+        }
+      }
+    }
+    if (!pool.length) return null;
+
+    // MULTI-START: ambil beberapa basin terbaik yang saling berjauhan supaya
+    // penyempurnaan tidak terjebak pada satu lembah lokal saja.
+    pool.sort(function (a, b) { return a.F - b.F; });
+    const starts = [];
+    for (let i = 0; i < pool.length && starts.length < 5; i++) {
+      const c = pool[i];
+      let ok = true;
+      for (let j = 0; j < starts.length; j++) {
+        const s0 = starts[j];
+        if (Math.hypot(s0.xc - c.xc, s0.yc - c.yc) < 0.20 * H && Math.abs(s0.R - c.R) < 0.25 * H) { ok = false; break; }
+      }
+      if (ok) starts.push(c);
+    }
+
+    let best = starts[0];
+    for (let i = 0; i < starts.length; i++) {
+      const r = sl31Refine(geo, starts[i], 4, N, st);
+      if (r.F < best.F) best = r;
+    }
+
+    if (collect) {
+      SL31CAND = cands;
+      SL31CAND.push({ xc: best.xc, yc: best.yc, R: best.R, F: best.F });
+    }
+    return best;
+  }
+
+  /* ------------------------------ ANALISIS -------------------------------- */
+  function sl31Analyze(st) {
+    const geo = sl31Geo(st);
+    const crit = sl31Search(geo, st, true);
+    if (!crit) return { geo: geo, crit: null };
+    const N = Math.max(24, st.slices || 40);
+    let m = crit.m;
+    const mFull = sl31SliceModel(geo, crit.xc, crit.yc, crit.R, N, st);
+    if (mFull && mFull.sumWsin > 0) m = mFull;
+
+    const Fb = sl31Bishop(m, 0);
+    const Ff = sl31Fellenius(m, 0);
+    const Fj = sl31Janbu(m, 0);
+    const FbKh = sl31Bishop(m, st.kh || 0);
+    const FfKh = sl31Fellenius(m, st.kh || 0);
+
+    // F kering pada lingkaran yang sama (untuk delta F hujan)
+    const drySt = Object.assign({}, st, { rainI: 0 });
+    let Fdry = Fb;
+    if ((st.rainI || 0) > 0) {
+      const md = sl31SliceModel(geo, crit.xc, crit.yc, crit.R, N, drySt);
+      if (md) Fdry = sl31Bishop(md, 0);
+    }
+
+    const rain = sl31Rain(st, geo);
+    const Fsh = sl31Shallow(st, geo, rain);
+    const Fgov = Math.min(Fb, Fsh);
+    const gov = (Fsh < Fb) ? 'dangkal' : 'rotasi';
+
+    return {
+      geo: geo, crit: crit, m: m, N: m.slices.length,
+      Fb: Fb, Ff: Ff, Fj: Fj, FbKh: FbKh, FfKh: FfKh, Fdry: Fdry,
+      Fsh: Fsh, Fgov: Fgov, gov: gov,
+      xc: crit.xc, yc: crit.yc, R: crit.R,
+      xEntry: m.xEntry, xExit: m.xExit, maxDepth: m.maxDepth
+    };
+  }
+
+  function sl31Status(F) {
+    if (F >= 1.5) return { t: 'AMAN', col: '#34d399', cls: 'text-emerald-400' };
+    if (F >= 1.3) return { t: 'MARGINAL', col: '#fbbf24', cls: 'text-amber-300' };
+    if (F >= 1.1) return { t: 'KRITIS', col: '#fb923c', cls: 'text-orange-300' };
+    return { t: 'TIDAK AMAN', col: '#fb7185', cls: 'text-rose-400' };
+  }
+
+  function sl31Fmt(v, d) {
+    if (v === null || v === undefined || !isFinite(v)) return '--';
+    const dec = (d === undefined) ? 2 : d;
+    return v.toLocaleString('id-ID', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+
+  function sl31Shallow(st, geo, rain) {
+    const L = st.layers[0] || { c: 20, phi: 26, g: 18 };
+    const b = st.beta * DEG;
+    const h = 2.0;                       // tebal zona keruntuhan dangkal (m)
+    const g = L.g;
+    let u;
+    if (st.pore === 'ru') {
+      u = rain.ruEff * g * h;
+    } else {
+      const dw = Math.max(0, geo.crestY - rain.wtEff * geo.crestY);  // kedalaman MAT
+      u = Math.max(0, h - dw) * GW;
+    }
+    const num = L.c + Math.max(0, g * h - u) * Math.cos(b) * Math.cos(b) * Math.tan(L.phi * DEG);
+    const den = g * h * Math.sin(b) * Math.cos(b);
+    if (Math.abs(den) < 1e-9) return 1e9;
+    return num / den;
+  }
+
+  /* -------------------------------- GAMBAR -------------------------------- */
+  function sl31Project(geo, W, H) {
+    const xMin = -0.06 * geo.rightEnd, xMax = geo.rightEnd * 1.04;
+    const yMin = -0.05 * geo.crestY, yMax = geo.crestY * 1.32;
+    const padL = 52, padR = 26, padT = 22, padB = 38;
+    const sc = Math.min((W - padL - padR) / (xMax - xMin), (H - padT - padB) / (yMax - yMin));
+    const ox = padL + ((W - padL - padR) - (xMax - xMin) * sc) / 2;
+    const oy = padT + ((H - padT - padB) - (yMax - yMin) * sc) / 2;
+    return {
+      sc: sc, xMin: xMin, xMax: xMax, yMin: yMin, yMax: yMax,
+      X: function (x) { return ox + (x - xMin) * sc; },
+      Y: function (y) { return oy + (yMax - y) * sc; }
+    };
+  }
+
+  const SL31_LAYCOL = [
+    ['rgba(46,116,138,0.50)', '#5ec8e0'],
+    ['rgba(132,118,58,0.42)', '#e5cf7a'],
+    ['rgba(84,86,104,0.62)', '#aab3c8']
+  ];
+
+  function sl31DrawScene(ctx, W, H, geo, st, opt) {
+    opt = opt || {};
+    const p = sl31Project(geo, W, H);
+    SL31PROJ = p;
+    const X = p.X, Y = p.Y;
+
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#071d33');
+    bg.addColorStop(1, '#040e18');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // GRID ELEVASI
+    ctx.strokeStyle = 'rgba(148,163,184,0.10)';
+    ctx.lineWidth = 1;
+    ctx.font = '10px monospace';
+    ctx.fillStyle = 'rgba(148,163,184,0.55)';
+    const stepY = geo.crestY > 40 ? 10 : (geo.crestY > 20 ? 5 : 2);
+    for (let y = 0; y <= geo.crestY * 1.25; y += stepY) {
+      const yy = Y(y);
+      if (yy < 20 || yy > H - 34) continue;
+      ctx.beginPath(); ctx.moveTo(X(0), yy); ctx.lineTo(X(geo.rightEnd), yy); ctx.stroke();
+      ctx.fillText(sl31Fmt(y, 0) + ' m', 8, yy + 3);
+    }
+    for (let x = 0; x <= geo.rightEnd; x += 20) {
+      const xx = X(x);
+      if (xx < X(0) - 1 || xx > X(geo.rightEnd) + 1) continue;
+      ctx.beginPath(); ctx.moveTo(xx, Y(0)); ctx.lineTo(xx, Y(geo.crestY)); ctx.stroke();
+    }
+
+    // LAPISAN TANAH
+    let acc = 0;
+    const bands = [];
+    for (let i = 0; i < st.layers.length; i++) {
+      const L = st.layers[i];
+      const top = geo.crestY - acc;
+      const tEff = Math.min(L.t, geo.crestY * 1.4);
+      acc += (L.t > 0 ? L.t : 0);
+      const bot = geo.crestY - acc;
+      bands.push({ L: L, top: top, bot: bot, idx: i });
+    }
+    bands.forEach(function (bd) {
+      const col = SL31_LAYCOL[bd.idx % SL31_LAYCOL.length];
+      const NX = 120;
+      const topPts = [], botPts = [];
+      for (let k = 0; k <= NX; k++) {
+        const x = geo.rightEnd * k / NX;
+        const gy = sl31GroundY(x, geo);
+        const up = Math.min(bd.top, gy);
+        const lo = Math.max(bd.bot, 0);
+        if (up > lo) { topPts.push({ x: x, y: up }); botPts.push({ x: x, y: lo }); }
+      }
+      if (topPts.length < 2) return;
+      ctx.beginPath();
+      ctx.moveTo(X(topPts[0].x), Y(topPts[0].y));
+      for (let k = 1; k < topPts.length; k++) ctx.lineTo(X(topPts[k].x), Y(topPts[k].y));
+      for (let k = botPts.length - 1; k >= 0; k--) ctx.lineTo(X(botPts[k].x), Y(botPts[k].y));
+      ctx.closePath();
+      ctx.fillStyle = col[0];
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // GARIS BIDANG LAPISAN
+    ctx.setLineDash([5, 4]);
+    let acc2 = 0;
+    for (let i = 0; i < st.layers.length - 1; i++) {
+      acc2 += Math.max(0, st.layers[i].t);
+      const yb = geo.crestY - acc2;
+      if (yb <= 0) continue;
+      ctx.strokeStyle = 'rgba(226,232,240,0.35)';
+      ctx.beginPath();
+      let started = false;
+      for (let k = 0; k <= 100; k++) {
+        const x = geo.rightEnd * k / 100;
+        if (sl31GroundY(x, geo) < yb) continue;
+        const xx = X(x), yy = Y(yb);
+        if (!started) { ctx.moveTo(xx, yy); started = true; } else ctx.lineTo(xx, yy);
+      }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // MUka AIR TANAH
+    const rain = sl31Rain(st, geo);
+    const wtY = (st.pore === 'phreatic') ? (rain.wtEff > 0.001 ? rain.wtEff * geo.crestY : -1) : (st.wt > 0.001 ? st.wt * geo.crestY : -1);
+    if (wtY > 0) {
+      ctx.beginPath();
+      let started = false;
+      for (let k = 0; k <= 100; k++) {
+        const x = geo.rightEnd * k / 100;
+        const gy = sl31GroundY(x, geo);
+        const yy = Math.min(wtY, gy);
+        const px = X(x), py = Y(yy);
+        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+      }
+      for (let k = 100; k >= 0; k--) {
+        const x = geo.rightEnd * k / 100;
+        ctx.lineTo(X(x), Y(0));
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(56,189,248,0.13)';
+      ctx.fill();
+
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      started = false;
+      for (let k = 0; k <= 100; k++) {
+        const x = geo.rightEnd * k / 100;
+        const gy = sl31GroundY(x, geo);
+        if (gy < wtY) continue;
+        const px = X(x), py = Y(wtY);
+        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = 'bold 10px monospace';
+      ctx.fillText('MAT ' + sl31Fmt(wtY, 1) + ' m', X(geo.crestX * 0.35), Y(wtY) - 5);
+    }
+
+    // PERMUKAAN TANAH
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(X(geo.pts[0].x), Y(geo.pts[0].y));
+    for (let i = 1; i < geo.pts.length; i++) ctx.lineTo(X(geo.pts[i].x), Y(geo.pts[i].y));
+    ctx.stroke();
+
+    // PENANDA BERM & LIFT
+    ctx.font = '9px monospace';
+    geo.lifts.forEach(function (l) {
+      if (l.bermW > 0) {
+        const xb = l.xBase + l.bermW / 2;
+        const yb = l.yBase + (geo.crestY - (l.yTop)) * 0 + (l.yBase);
+        ctx.strokeStyle = 'rgba(34,211,238,0.75)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(X(l.xBase), Y(l.yBase));
+        ctx.lineTo(X(l.xBase + l.bermW), Y(l.yBase));
+        ctx.stroke();
+      }
+    });
+
+    // BEBAN PUNCAK
+    if (st.q > 0) {
+      const q0 = st.qB > 0 ? (geo.crestX + (st.qXo || 0)) : 0;
+      const q1 = st.qB > 0 ? (q0 + st.qB) : geo.crestX;
+      const xa = Math.max(0, Math.min(q0, geo.crestX));
+      const xb = Math.max(0.1, Math.min(q1, geo.crestX));
+      const topY = geo.crestY;
+      ctx.fillStyle = 'rgba(251,113,133,0.16)';
+      ctx.fillRect(X(xa), Y(topY), Math.max(4, X(xb) - X(xa)), Math.max(8, Y(topY - 0) * 0 + 14));
+      ctx.strokeStyle = '#fb7185';
+      ctx.fillStyle = '#fb7185';
+      ctx.lineWidth = 1.6;
+      const nArrow = Math.max(3, Math.min(14, Math.round((xb - xa) / 3)));
+      for (let i = 0; i <= nArrow; i++) {
+        const x = xa + (xb - xa) * i / Math.max(1, nArrow);
+        const yy = Y(topY);
+        ctx.beginPath();
+        ctx.moveTo(X(x), yy - 2);
+        ctx.lineTo(X(x), yy - 22);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(X(x) - 3, yy - 18);
+        ctx.lineTo(X(x) + 3, yy - 18);
+        ctx.lineTo(X(x), yy - 11);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.font = 'bold 10px monospace';
+      ctx.fillText('q = ' + sl31Fmt(st.q, 0) + ' kPa' + (st.qB > 0 ? ' · B ' + sl31Fmt(st.qB, 0) + ' m' : ''), X(xa) + 2, Y(topY) - 28);
+    }
+
+    // HUJAN (animasi statik: butiran)
+    if ((st.rainI || 0) > 0) {
+      ctx.strokeStyle = 'rgba(96,165,250,0.45)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 90; i++) {
+        const rx = (i * 137.5) % (W - 80) + 40;
+        const ry = (i * 61.7) % 120 + 8;
+        ctx.beginPath();
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx - 3, ry + 10);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#93c5fd';
+      ctx.font = 'bold 10px monospace';
+      ctx.fillText('HUJAN ' + sl31Fmt(st.rainI, 0) + ' mm/jam · ' + sl31Fmt(st.rainDur, 1) + ' jam', 60, 18);
+    }
+
+    // KANDIDAT BIDANG GELINCIR
+    if (!opt.noSlip && SL31CAND && SL31CAND.length) {
+      ctx.strokeStyle = 'rgba(251,191,36,0.16)';
+      ctx.lineWidth = 1;
+      const lim = Math.min(SL31CAND.length, opt.candLimit || 90);
+      for (let i = 0; i < lim; i++) {
+        const c = SL31CAND[i];
+        const iv = sl31CircleInterval(c.xc, c.yc, c.R, geo);
+        if (!iv) continue;
+        ctx.beginPath();
+        for (let k = 0; k <= 40; k++) {
+          const x = iv.xEntry + (iv.xExit - iv.xEntry) * k / 40;
+          const y = sl31SlipY(x, c.xc, c.yc, c.R);
+          if (k === 0) ctx.moveTo(X(x), Y(y)); else ctx.lineTo(X(x), Y(y));
+        }
+        ctx.stroke();
+      }
+    }
+
+    // BIDANG KRITIS
+    if (!opt.noSlip && SL31RES && SL31RES.crit) {
+      const r = SL31RES;
+      const stt = sl31Status(r.Fb);
+      const iv = { xEntry: r.xEntry, xExit: r.xExit };
+
+      ctx.beginPath();
+      for (let k = 0; k <= 80; k++) {
+        const x = iv.xEntry + (iv.xExit - iv.xEntry) * k / 80;
+        const y = sl31SlipY(x, r.xc, r.yc, r.R);
+        if (k === 0) ctx.moveTo(X(x), Y(y)); else ctx.lineTo(X(x), Y(y));
+      }
+      ctx.strokeStyle = stt.col;
+      ctx.lineWidth = 3;
+      ctx.shadowColor = stt.col;
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // irisan
+      const ns = r.m.slices.length;
+      ctx.strokeStyle = 'rgba(226,232,240,0.22)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= ns; i++) {
+        const x = iv.xEntry + (iv.xExit - iv.xEntry) * i / ns;
+        const yb = sl31SlipY(x, r.xc, r.yc, r.R);
+        const yt = sl31GroundY(x, geo);
+        if (yt <= yb) continue;
+        ctx.beginPath(); ctx.moveTo(X(x), Y(yt)); ctx.lineTo(X(x), Y(yb)); ctx.stroke();
+      }
+
+      // titik masuk/keluar
+      [iv.xEntry, iv.xExit].forEach(function (x) {
+        const y = sl31SlipY(x, r.xc, r.yc, r.R);
+        ctx.beginPath();
+        ctx.arc(X(x), Y(y), 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = stt.col; ctx.fill();
+        ctx.strokeStyle = '#04101c'; ctx.lineWidth = 1.5; ctx.stroke();
+      });
+
+      // pusat & jari-jari
+      const cx = X(r.xc), cy = Y(r.yc);
+      if (cy > 12 && cy < H - 10) {
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(251,191,36,0.65)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(X(iv.xEntry), Y(sl31SlipY(iv.xEntry, r.xc, r.yc, r.R))); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(X(iv.xExit), Y(sl31SlipY(iv.xExit, r.xc, r.yc, r.R))); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#fbbf24'; ctx.fill();
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 10px monospace';
+        ctx.fillText('pusat (' + sl31Fmt(r.xc, 1) + '; ' + sl31Fmt(r.yc, 1) + ')  R ' + sl31Fmt(r.R, 1) + ' m', cx + 8, cy - 6);
+      }
+
+      // label F
+      const lx = X(iv.xEntry), ly = Y(sl31SlipY(iv.xEntry, r.xc, r.yc, r.R));
+      const label = 'F = ' + sl31Fmt(r.Fb, 2) + '  ' + stt.t;
+      ctx.font = 'bold 12px monospace';
+      const tw = ctx.measureText(label).width;
+      const bx = Math.max(6, Math.min(W - tw - 18, lx - tw / 2));
+      const by = Math.min(H - 40, ly + 16);
+      ctx.fillStyle = 'rgba(4,16,28,0.92)';
+      ctx.fillRect(bx - 6, by - 13, tw + 12, 20);
+      ctx.strokeStyle = stt.col;
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(bx - 6, by - 13, tw + 12, 20);
+      ctx.fillStyle = stt.col;
+      ctx.fillText(label, bx, by + 2);
+    }
+
+    // SUMBU & JUDUL
+    ctx.fillStyle = 'rgba(148,163,184,0.7)';
+    ctx.font = '10px monospace';
+    ctx.fillText('0', X(0) - 4, Y(0) + 16);
+    ctx.fillText('β ' + sl31Fmt(st.beta, 1) + '°', X(geo.crestX) + 8, Y(geo.crestY) - 8);
+    ctx.fillText('H ' + sl31Fmt(geo.crestY, 1) + ' m', X(0) + 6, Y(geo.crestY) - 8);
+    ctx.fillText('jarak (m)', W - 90, H - 12);
+
+    // KETERANGAN LAPISAN
+    let ly2 = 20;
+    ctx.font = '9px monospace';
+    st.layers.forEach(function (L, i) {
+      if (L.t <= 0) return;
+      const col = SL31_LAYCOL[i % SL31_LAYCOL.length];
+      ctx.fillStyle = col[0];
+      ctx.fillRect(W - 214, ly2 - 8, 10, 8);
+      ctx.fillStyle = col[1];
+      ctx.fillText(L.name.slice(0, 30) + ' · c ' + sl31Fmt(L.c, 0) + ' φ ' + sl31Fmt(L.phi, 0) + '°', W - 200, ly2);
+      ly2 += 13;
+    });
+
+    // HUD animasi
+    if (opt.hud) {
+      const h = opt.hud;
+      ctx.fillStyle = 'rgba(4,16,28,0.92)';
+      ctx.fillRect(10, H - 64, 330, 52);
+      ctx.strokeStyle = 'rgba(52,211,153,0.6)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(10, H - 64, 330, 52);
+      ctx.fillStyle = '#a7f3d0';
+      ctx.font = 'bold 11px monospace';
+      ctx.fillText(h.label, 20, H - 46);
+      ctx.fillStyle = 'rgba(148,163,184,0.35)';
+      ctx.fillRect(20, H - 38, 306, 8);
+      ctx.fillStyle = h.col || '#34d399';
+      ctx.fillRect(20, H - 38, 306 * Math.max(0, Math.min(1, h.pct || 0)), 8);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '10px monospace';
+      ctx.fillText(h.sub || '', 20, H - 20);
+    }
+  }
+
+  function sl31Draw() {
+    const cv = document.getElementById('sl31Canvas');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const geo = SL31GEO || sl31Geo(SL31);
+    sl31DrawScene(ctx, cv.width, cv.height, geo, SL31, { noSlip: SL31HIDE });
+  }
+
+  /* ------------------------------- UI / DATA ------------------------------ */
+  function sl31LayerTable() {
+    const tb = document.getElementById('sl31LayBody');
+    if (!tb) return;
+    tb.innerHTML = SL31.layers.map(function (L, i) {
+      const col = SL31_LAYCOL[i % SL31_LAYCOL.length];
+      return '<tr class="border-b border-slate-800">' +
+        '<td class="py-1 pr-1"><span class="inline-block w-2 h-2 rounded-sm mr-1" style="background:' + col[1] + '"></span>' + L.name.split('(')[0].trim() + '</td>' +
+        '<td><input type="number" value="' + L.t + '" min="0" step="1" onchange="sl31LayerEdit(' + i + ',\'t\',this.value)" class="w-12 bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-[9px] text-cyan-300 text-right"></td>' +
+        '<td><input type="number" value="' + L.g + '" min="10" max="30" step="0.5" onchange="sl31LayerEdit(' + i + ',\'g\',this.value)" class="w-12 bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-[9px] text-amber-300 text-right"></td>' +
+        '<td><input type="number" value="' + L.c + '" min="0" max="400" step="1" onchange="sl31LayerEdit(' + i + ',\'c\',this.value)" class="w-12 bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-[9px] text-emerald-300 text-right"></td>' +
+        '<td><input type="number" value="' + L.phi + '" min="0" max="50" step="1" onchange="sl31LayerEdit(' + i + ',\'phi\',this.value)" class="w-12 bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-[9px] text-rose-300 text-right"></td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  function sl31SyncInputs() {
+    const set = function (id, v) { const el = document.getElementById(id); if (el) el.value = v; };
+    set('sl31InpH', SL31.H);
+    set('sl31InpBeta', SL31.beta);
+    set('sl31InpNLift', SL31.nLift);
+    set('sl31InpBerm', SL31.bermW);
+    set('sl31InpWt', SL31.wt);
+    set('sl31InpRu', SL31.ru);
+    set('sl31InpQ', SL31.q);
+    set('sl31InpQB', SL31.qB);
+    set('sl31InpKh', SL31.kh);
+    set('sl31InpRain', SL31.rainI);
+    set('sl31InpRainDur', SL31.rainDur);
+    const pore = document.getElementById('sl31InpPore');
+    if (pore) pore.value = SL31.pore;
+    const lbl = function (id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    lbl('sl31VH', sl31Fmt(SL31.H, 0) + ' m');
+    lbl('sl31VBeta', sl31Fmt(SL31.beta, 1) + '°');
+    lbl('sl31VNLift', String(SL31.nLift));
+    lbl('sl31VBerm', sl31Fmt(SL31.bermW, 1) + ' m');
+    lbl('sl31VWt', sl31Fmt(SL31.wt, 2));
+    lbl('sl31VRu', sl31Fmt(SL31.ru, 2));
+    lbl('sl31VQ', sl31Fmt(SL31.q, 0) + ' kPa');
+    lbl('sl31VQB', sl31Fmt(SL31.qB, 0) + ' m');
+    lbl('sl31VKh', sl31Fmt(SL31.kh, 2));
+    lbl('sl31VRain', sl31Fmt(SL31.rainI, 0) + ' mm/jam');
+    lbl('sl31VRainDur', sl31Fmt(SL31.rainDur, 1) + ' jam');
+    sl31LayerTable();
+  }
+
+  function sl31UpdateUI() {
+    const r = SL31RES;
+    const el = function (id) { return document.getElementById(id); };
+    if (!r || !r.crit) {
+      ['sl31KpiGov', 'sl31KpiBishop', 'sl31KpiFellenius', 'sl31KpiJanbu', 'sl31KpiKh'].forEach(function (id) {
+        const e = el(id); if (e) e.textContent = '--';
+      });
+      const s0 = el('sl31KpiStatus'); if (s0) s0.textContent = 'TIDAK TERDEFINISI';
+      return;
+    }
+    const stt = sl31Status(r.Fgov);
+    const kp = function (id, txt, cls) {
+      const e = el(id);
+      if (!e) return;
+      e.textContent = txt;
+      if (cls) e.className = 'text-xl sm:text-2xl font-tech font-black mt-0.5 ' + cls;
+    };
+    const sub = function (id, txt) { const e = el(id); if (e) e.textContent = txt; };
+
+    kp('sl31KpiGov', sl31Fmt(r.Fgov, 2), stt.cls);
+    kp('sl31KpiBishop', sl31Fmt(r.Fb, 2), r.Fb >= 1.5 ? 'text-emerald-400' : (r.Fb >= 1.3 ? 'text-amber-300' : 'text-rose-400'));
+    kp('sl31KpiFellenius', sl31Fmt(r.Ff, 2), 'text-cyan-300');
+    kp('sl31KpiJanbu', sl31Fmt(r.Fj, 2), 'text-indigo-300');
+    kp('sl31KpiKh', sl31Fmt(r.FbKh, 2), r.FbKh >= 1.1 ? 'text-rose-300' : 'text-rose-400');
+
+    sub('sl31KpiGovSub', 'Rotasi ' + sl31Fmt(r.Fb, 2) + ' · Dangkal ' + sl31Fmt(r.Fsh, 2) + ' · penentu: ' + r.gov);
+    sub('sl31KpiBishopSub', r.N + ' irisan · kedalaman ' + sl31Fmt(r.maxDepth, 1) + ' m');
+    sub('sl31KpiFelleniusSub', 'Selisih thd Bishop ' + sl31Fmt(Math.abs(r.Fb - r.Ff), 2));
+    sub('sl31KpiJanbuSub', 'Selisih thd Bishop ' + sl31Fmt(Math.abs(r.Fb - r.Fj), 2));
+    sub('sl31KpiKhSub', 'kh = ' + sl31Fmt(SL31.kh, 2) + ' · syarat ≥ 1,10');
+
+    const stEl = el('sl31KpiStatus');
+    if (stEl) {
+      stEl.textContent = stt.t;
+      stEl.className = 'text-lg sm:text-xl font-tech font-black mt-0.5 ' + stt.cls;
+    }
+    sub('sl31KpiStatusSub', 'F penentu ' + sl31Fmt(r.Fgov, 2) + ' vs ambang 1,50');
+
+    sub('sl31CritC', '(' + sl31Fmt(r.xc, 1) + ' ; ' + sl31Fmt(r.yc, 1) + ') m');
+    sub('sl31CritR', sl31Fmt(r.R, 1) + ' m');
+    sub('sl31CritXE', sl31Fmt(r.xEntry, 1) + ' → ' + sl31Fmt(r.xExit, 1) + ' m');
+    sub('sl31CritDepth', sl31Fmt(r.maxDepth, 1) + ' m (' + sl31Fmt(100 * r.maxDepth / r.geo.H, 0) + '% H)');
+    sub('sl31CritSlices', String(r.N));
+    sub('sl31CritMargin', sl31Fmt(r.Fgov - 1.5, 2));
+
+    const fill = el('sl31CritBarFill');
+    if (fill) {
+      const pct = Math.max(2, Math.min(100, (r.Fgov / 2.0) * 100));
+      fill.style.width = pct + '%';
+      fill.style.background = stt.col;
+    }
+    const verd = el('sl31CritVerdict');
+    if (verd) {
+      verd.innerHTML = 'Busur rotasi kritis berpusat (' + sl31Fmt(r.xc, 1) + '; ' + sl31Fmt(r.yc, 1) + ') m, R = ' + sl31Fmt(r.R, 1) +
+        ' m, memotong lereng x = ' + sl31Fmt(r.xEntry, 1) + ' sampai ' + sl31Fmt(r.xExit, 1) + ' m (kedalaman ' + sl31Fmt(r.maxDepth, 1) + ' m). ' +
+        'Mekanisme penentu: <b>' + r.gov + '</b> dengan F <b class="' + stt.cls + '">' + sl31Fmt(r.Fgov, 2) + '</b> (' + stt.t + '); cadangan terhadap 1,50 = ' + sl31Fmt(r.Fgov - 1.5, 2) + '.';
+    }
+
+    const rain = sl31Rain(SL31, r.geo);
+    sub('sl31MtrIe', sl31Fmt(rain.Ie, 0) + ' mm/jam');
+    sub('sl31MtrDh', sl31Fmt(rain.dH, 2) + ' m');
+    sub('sl31MtrRu', sl31Fmt(rain.ruEff, 2));
+    sub('sl31MtrDry', sl31Fmt(r.Fdry, 2));
+    sub('sl31MtrDf', sl31Fmt(r.Fb - r.Fdry, 2));
+    sub('sl31MtrShallow', sl31Fmt(r.Fsh, 2));
+    sub('sl31MtrOverall', sl31Fmt(r.geo.overallBeta, 1) + '°');
+
+    sl31Criteria(r);
+    sl31Narrative(r, rain);
+  }
+
+  function sl31Criteria(r) {
+    const tb = document.getElementById('sl31CritBody');
+    if (!tb) return 0;
+    const rain = sl31Rain(SL31, r.geo);
+    const rows = [
+      { n: 'F penentu (mekanisme kritis)', v: sl31Fmt(r.Fgov, 2), s: '≥ 1,50', ok: r.Fgov >= 1.5 },
+      { n: 'F Bishop rotasi', v: sl31Fmt(r.Fb, 2), s: '≥ 1,50', ok: r.Fb >= 1.5 },
+      { n: 'F Fellenius', v: sl31Fmt(r.Ff, 2), s: '≥ 1,30', ok: r.Ff >= 1.3 },
+      { n: 'F Janbu', v: sl31Fmt(r.Fj, 2), s: '≥ 1,30', ok: r.Fj >= 1.3 },
+      { n: 'F pseudo-statik', v: sl31Fmt(r.FbKh, 2), s: '≥ 1,10', ok: r.FbKh >= 1.1 },
+      { n: 'Selisih Bishop–Janbu', v: sl31Fmt(Math.abs(r.Fb - r.Fj), 2), s: '≤ 0,35', ok: Math.abs(r.Fb - r.Fj) <= 0.35 },
+      { n: 'r_u efektif', v: sl31Fmt(rain.ruEff, 2), s: '≤ 0,30', ok: rain.ruEff <= 0.30 },
+      { n: 'Sudut lereng keseluruhan', v: sl31Fmt(r.geo.overallBeta, 1) + '°', s: '≤ 30°', ok: r.geo.overallBeta <= 30 },
+      { n: 'Beban puncak q', v: sl31Fmt(SL31.q, 0) + ' kPa', s: '≤ 200 kPa', ok: SL31.q <= 200 },
+      { n: 'F dangkal (infinite slope)', v: sl31Fmt(r.Fsh, 2), s: '≥ 1,30', ok: r.Fsh >= 1.3 }
+    ];
+    tb.innerHTML = rows.map(function (x) {
+      return '<tr class="border-b border-slate-800/70">' +
+        '<td class="py-1 text-slate-300">' + x.n + '</td>' +
+        '<td class="py-1 text-right font-bold text-white">' + x.v + '</td>' +
+        '<td class="py-1 text-right text-slate-400">' + x.s + '</td>' +
+        '<td class="py-1 text-center">' + (x.ok
+          ? '<span class="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600 font-bold">OK</span>'
+          : '<span class="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-600 font-bold">GAGAL</span>') + '</td>' +
+        '</tr>';
+    }).join('');
+    return rows.filter(function (x) { return !x.ok; }).length;
+  }
+
+  function sl31Narrative(r, rain) {
+    const stt = sl31Status(r.Fgov);
+    const fail = sl31Criteria(r);
+    const L1 = SL31.layers[0], L2 = SL31.layers[1] || L1;
+    const rainTxt = (SL31.rainI || 0) > 0
+      ? 'Simulasi hujan ' + sl31Fmt(SL31.rainI, 0) + ' mm/jam selama ' + sl31Fmt(SL31.rainDur, 1) + ' jam menghasilkan infiltrasi efektif ' + sl31Fmt(rain.Ie, 0) +
+        ' mm/jam dan kenaikan muka air ' + sl31Fmt(rain.dH, 2) + ' m, sehingga F turun dari ' + sl31Fmt(r.Fdry, 2) + ' menjadi ' + sl31Fmt(r.Fb, 2) + '.'
+      : 'Kondisi dihitung tanpa hujan (F kering = F desain).';
+
+    const risalah =
+      '<p><b class="text-emerald-300">1. Geometri dan model tanah.</b> Lereng dimodelkan setinggi <b>' + sl31Fmt(r.geo.H, 1) + ' m</b> dengan sudut muka <b>' +
+      sl31Fmt(SL31.beta, 1) + '°</b>, terbagi <b>' + SL31.nLift + ' lift</b> dan berm selebar <b>' + sl31Fmt(SL31.bermW, 1) + ' m</b> pada setiap pertemuan lift, ' +
+      'sehingga sudut lereng keseluruhan menjadi <b>' + sl31Fmt(r.geo.overallBeta, 1) + '°</b>. Profil kuat geser: lapisan atas ' + L1.name + ' (c′ ' + sl31Fmt(L1.c, 0) + ' kPa, φ′ ' + sl31Fmt(L1.phi, 0) + '°, γ ' + sl31Fmt(L1.g, 1) + ' kN/m³) dan lapisan kedua ' + L2.name + ' (c′ ' + sl31Fmt(L2.c, 0) + ' kPa, φ′ ' + sl31Fmt(L2.phi, 0) + '°, γ ' + sl31Fmt(L2.g, 1) + ' kN/m³).</p>' +
+      '<p><b class="text-cyan-300">2. Bidang gelincir kritis.</b> Pemindaian 1.573 kandidat busur (grid 13×11×11) dilanjutkan penyempurnaan 5 tahap menemukan busur kritis berpusat (' +
+      sl31Fmt(r.xc, 1) + '; ' + sl31Fmt(r.yc, 1) + ') m dengan R = <b>' + sl31Fmt(r.R, 1) + ' m</b>, memotong permukaan dari x = ' + sl31Fmt(r.xEntry, 1) + ' m sampai x = ' + sl31Fmt(r.xExit, 1) +
+      ' m dan mencapai kedalaman <b>' + sl31Fmt(r.maxDepth, 1) + ' m</b> (' + sl31Fmt(100 * r.maxDepth / r.geo.H, 0) + '% H). Analisis memakai ' + r.N + ' irisan.</p>' +
+      '<p><b class="text-amber-300">3. Hasil faktor keamanan.</b> Bishop F = <b>' + sl31Fmt(r.Fb, 2) + '</b>, Fellenius F = ' + sl31Fmt(r.Ff, 2) +
+      ', Janbu F = ' + sl31Fmt(r.Fj, 2) + ', sedangkan kondisi pseudo-statik dengan k_h = ' + sl31Fmt(SL31.kh, 2) + ' memberi F = <b>' + sl31Fmt(r.FbKh, 2) + '</b>. ' +
+      'Selisih antar metode ' + sl31Fmt(Math.abs(r.Fb - r.Fj), 2) + ' menunjukkan model irisan cukup konsisten. Mekanisme penentu adalah <b>' + r.gov +
+      '</b> dengan F = <b>' + sl31Fmt(r.Fgov, 2) + '</b> (rotasi ' + sl31Fmt(r.Fb, 2) + ', dangkal ' + sl31Fmt(r.Fsh, 2) + '). Tekanan air pori dimodelkan dengan ' +
+      (SL31.pore === 'ru' ? 'rasio r_u = ' + sl31Fmt(rain.ruEff, 2) : 'muka air bebas pada ' + sl31Fmt(rain.wtEff * 100, 0) + '% tinggi lereng') +
+      ' dan beban puncak ' + sl31Fmt(SL31.q, 0) + ' kPa' + (SL31.qB > 0 ? ' pada tapak ' + sl31Fmt(SL31.qB, 0) + ' m' : ' terdistribusi merata') + '.</p>' +
+      '<p><b class="text-rose-300">4. Pengaruh air dan pembebanan.</b> ' + rainTxt + ' Pemeriksaan lereng dangkal (infinite slope) memberi F = ' +
+      sl31Fmt(r.Fsh, 2) + ', sehingga ' + (r.Fsh >= 1.3 ? 'tidak ada indikasi longsor permukaan pada kaki lereng.' : 'perlu perhatian pada erosi dan longsor permukaan di kaki lereng.') + '</p>';
+
+    const rs = document.getElementById('sl31Risalah');
+    if (rs) rs.innerHTML = risalah;
+
+    const saran = [];
+    if (r.Fgov < 1.5) saran.push('Naikkan F penentu dari ' + sl31Fmt(r.Fgov, 2) + ' ke ≥ 1,50: landaikan muka lereng (β ' + sl31Fmt(SL31.beta, 1) + '° → ≤ ' + sl31Fmt(Math.max(10, SL31.beta - 3), 1) + '°) atau tambah lebar berm menjadi ≥ ' + sl31Fmt(SL31.bermW + 3, 0) + ' m.');
+    if (r.gov === 'dangkal' && r.Fsh < 1.5) saran.push('Mekanisme dangkal (F ' + sl31Fmt(r.Fsh, 2) + ') mengendalikan: ratakan dan padatkan permukaan lereng, tutup dengan soil cover, serta buat bench drain agar air hujan tidak meresap di zona 2 m teratas.');
+    if (rain.ruEff > 0.30) saran.push('Turunkan r_u efektif (' + sl31Fmt(rain.ruEff, 2) + ') dengan drainase horizontal, toe drain, dan jangan biarkan genangan di puncak lereng.');
+    if (r.FbKh < 1.1) saran.push('Perkuat lereng untuk kondisi gempa: F pseudo-statik ' + sl31Fmt(r.FbKh, 2) + ' < 1,10; pertimbangkan geogrid atau counterweight berm di kaki.');
+    if (SL31.q > 200) saran.push('Beban puncak ' + sl31Fmt(SL31.q, 0) + ' kPa melebihi batas operasional 200 kPa; batasi penumpukan bijih atau alat berat di area puncak.');
+    if (sl31Shallow(SL31, r.geo, rain) < 1.3) saran.push('Tutup permukaan lereng dengan soil cover/vegetasi dan buat saluran pengelak agar infiltrasi tidak memicu longsor dangkal.');
+    if (!saran.length) saran.push('Pertahankan geometri dan muka air saat ini; lakukan pembacaan piezometer dan prisma setiap minggu untuk memastikan tidak ada kenaikan r_u.');
+    saran.push('Verifikasi parameter c′ dan φ′ dengan uji triaksial CU pada zona bidang gelincir (' + sl31Fmt(r.maxDepth, 1) + ' m di bawah puncak).');
+
+    const sar = document.getElementById('sl31Saran');
+    if (sar) sar.innerHTML = saran.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+
+    const kes = document.getElementById('sl31Kesimpulan');
+    if (kes) {
+      kes.innerHTML = 'Lereng ' + sl31Fmt(r.geo.H, 1) + ' m pada β ' + sl31Fmt(SL31.beta, 1) + '° dengan ' + SL31.nLift + ' lift berada pada status <b class="' + stt.cls + '">' + stt.t +
+        '</b> (F penentu ' + sl31Fmt(r.Fgov, 2) + ' mekanisme ' + r.gov + ', F Bishop rotasi ' + sl31Fmt(r.Fb, 2) + ', F pseudo-statik ' + sl31Fmt(r.FbKh, 2) + '). ' +
+        (fail === 0 ? 'Seluruh sepuluh kriteria terpenuhi sehingga lereng layak dioperasikan dengan pemantauan rutin.' : fail + ' kriteria belum terpenuhi dan harus diperbaiki sebelum tinggi timbunan dinaikkan.') +
+        ' Bidang gelincir penentu berada pada kedalaman ' + sl31Fmt(r.maxDepth, 1) + ' m dengan R ' + sl31Fmt(r.R, 1) + ' m.';
+    }
+
+    const note = document.getElementById('sl31CvNote');
+    if (note) note.textContent = 'F penentu ' + sl31Fmt(r.Fgov, 2) + ' (' + r.gov + ') · rotasi ' + sl31Fmt(r.Fb, 2) + ' · R ' + sl31Fmt(r.R, 1) + ' m · ' + r.N + ' irisan';
+  }
+
+  function sl31Recalc(showMsg) {
+    try {
+      SL31GEO = sl31Geo(SL31);
+      SL31RES = sl31Analyze(SL31);
+      sl31Draw();
+      sl31UpdateUI();
+      if (showMsg && typeof showToast === 'function') showToast('Analisis diperbarui: F penentu ' + sl31Fmt(SL31RES && SL31RES.Fgov, 2), 'success');
+    } catch (e) {
+      console.error('sl31Recalc', e);
+    }
+  }
+
+  let sl31Timer = null;
+  function sl31Set(k, v) {
+    const val = parseFloat(v);
+    if (!isFinite(val)) return;
+    SL31[k] = (k === 'nLift') ? Math.round(val) : val;
+    const lbl = {
+      H: ['sl31VH', sl31Fmt(SL31.H, 0) + ' m'], beta: ['sl31VBeta', sl31Fmt(SL31.beta, 1) + '°'],
+      nLift: ['sl31VNLift', String(SL31.nLift)], bermW: ['sl31VBerm', sl31Fmt(SL31.bermW, 1) + ' m'],
+      wt: ['sl31VWt', sl31Fmt(SL31.wt, 2)], ru: ['sl31VRu', sl31Fmt(SL31.ru, 2)],
+      q: ['sl31VQ', sl31Fmt(SL31.q, 0) + ' kPa'], qB: ['sl31VQB', sl31Fmt(SL31.qB, 0) + ' m'],
+      kh: ['sl31VKh', sl31Fmt(SL31.kh, 2)], rainI: ['sl31VRain', sl31Fmt(SL31.rainI, 0) + ' mm/jam'],
+      rainDur: ['sl31VRainDur', sl31Fmt(SL31.rainDur, 1) + ' jam']
+    }[k];
+    if (lbl) { const e = document.getElementById(lbl[0]); if (e) e.textContent = lbl[1]; }
+    if (k === 'pore') { /* langsung */ }
+    if (sl31Timer) clearTimeout(sl31Timer);
+    sl31Timer = setTimeout(function () { sl31Recalc(false); }, 130);
+  }
+
+  function sl31LayerEdit(i, f, v) {
+    const val = parseFloat(v);
+    if (!isFinite(val) || !SL31.layers[i]) return;
+    SL31.layers[i][f] = val;
+    sl31Recalc(false);
+  }
+
+  function sl31Preset(name) {
+    const p = SL31_PRESETS[name];
+    if (!p) return;
+    SL31 = JSON.parse(JSON.stringify(p));
+    sl31SyncInputs();
+    sl31Recalc(false);
+    if (typeof showToast === 'function') showToast('Preset lereng diterapkan: ' + name.toUpperCase(), 'info');
+  }
+
+  function sl31Reset() {
+    SL31 = JSON.parse(JSON.stringify(SL31_DEF));
+    SL31CAND = [];
+    sl31SyncInputs();
+    sl31Recalc(false);
+    if (typeof showToast === 'function') showToast('Parameter stabilitas lereng dikembalikan ke kondisi awal', 'info');
+  }
+
+  /* ------------------------------- ANIMASI -------------------------------- */
+  function sl31Run() {
+    if (SL31ANIM) return;
+    const cv = document.getElementById('sl31Canvas');
+    if (!cv) return;
+    sl31Recalc(false);
+    if (!SL31RES || !SL31RES.crit) { if (typeof showToast === 'function') showToast('Bidang gelincir tidak ditemukan, periksa geometri', 'warning'); return; }
+
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    const geo = SL31GEO;
+    const st = SL31;
+    const cands = SL31CAND.slice();
+    const crit = SL31RES;
+
+    // base layer tanpa bidang gelincir
+    const base = document.createElement('canvas');
+    base.width = W; base.height = H;
+    SL31HIDE = true;
+    sl31DrawScene(base.getContext('2d'), W, H, geo, st, { noSlip: true });
+    SL31HIDE = false;
+
+    const p = sl31Project(geo, W, H);
+    const X = p.X, Y = p.Y;
+    const btn = document.getElementById('sl31RunBtn');
+    if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> MEMINDAI...';
+
+    const t0 = performance.now();
+    const SCAN = 2400, LOCK = 1100;
+    let bestF = 99;
+
+    function frame(now) {
+      const el = now - t0;
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(base, 0, 0);
+
+      if (el < SCAN) {
+        const pct = el / SCAN;
+        const lim = Math.max(1, Math.floor(cands.length * pct));
+        for (let i = 0; i < lim; i++) {
+          const c = cands[i];
+          const iv = sl31CircleInterval(c.xc, c.yc, c.R, geo);
+          if (!iv) continue;
+          ctx.strokeStyle = 'rgba(56,189,248,0.22)';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          for (let k = 0; k <= 32; k++) {
+            const x = iv.xEntry + (iv.xExit - iv.xEntry) * k / 32;
+            const y = sl31SlipY(x, c.xc, c.yc, c.R);
+            if (k === 0) ctx.moveTo(X(x), Y(y)); else ctx.lineTo(X(x), Y(y));
+          }
+          ctx.stroke();
+          if (c.F < bestF) bestF = c.F;
+        }
+        // berkas pemindai
+        const sx = X(geo.rightEnd * pct);
+        ctx.strokeStyle = 'rgba(34,211,238,0.75)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(sx, Y(geo.crestY * 1.2)); ctx.lineTo(sx, Y(0)); ctx.stroke();
+        ctx.fillStyle = 'rgba(34,211,238,0.10)';
+        ctx.fillRect(sx - 24, Y(geo.crestY * 1.2), 24, Y(0) - Y(geo.crestY * 1.2));
+
+        sl31DrawScene(ctx, W, H, geo, st, {
+          noSlip: true, hud: {
+            label: 'MEMINDAI BIDANG GELINCIR… ' + Math.round(pct * 100) + '%',
+            pct: pct, col: '#22d3ee',
+            sub: lim + ' kandidat · F terbaik sementara ' + sl31Fmt(bestF < 90 ? bestF : 0, 2)
+          }
+        });
+      } else if (el < SCAN + LOCK) {
+        const lp = (el - SCAN) / LOCK;
+        const stt = sl31Status(crit.Fb);
+        const iv = { xEntry: crit.xEntry, xExit: crit.xExit };
+        // busur kritis + cincin denyut
+        ctx.beginPath();
+        for (let k = 0; k <= 80; k++) {
+          const x = iv.xEntry + (iv.xExit - iv.xEntry) * k / 80;
+          const y = sl31SlipY(x, crit.xc, crit.yc, crit.R);
+          if (k === 0) ctx.moveTo(X(x), Y(y)); else ctx.lineTo(X(x), Y(y));
+        }
+        ctx.strokeStyle = stt.col;
+        ctx.lineWidth = 3;
+        ctx.shadowColor = stt.col; ctx.shadowBlur = 12;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        for (let r = 0; r < 3; r++) {
+          const ph = (lp + r / 3) % 1;
+          const xx = X(iv.xEntry), yy = Y(sl31SlipY(iv.xEntry, crit.xc, crit.yc, crit.R));
+          ctx.beginPath();
+          ctx.arc(xx, yy, 4 + ph * 22, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255,255,255,' + (0.55 * (1 - ph)) + ')';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+        ctx.font = 'bold 14px monospace';
+        ctx.fillStyle = stt.col;
+        ctx.fillText('BIDANG KRITIS · F ' + sl31Fmt(crit.Fb, 2), X(iv.xEntry) - 10, Y(sl31SlipY(iv.xEntry, crit.xc, crit.yc, crit.R)) + 34);
+
+        sl31DrawScene(ctx, W, H, geo, st, {
+          noSlip: true, hud: {
+            label: 'MENGUNCI BIDANG KRITIS',
+            pct: lp, col: stt.col,
+            sub: 'F ' + sl31Fmt(crit.Fb, 2) + ' · R ' + sl31Fmt(crit.R, 1) + ' m · ' + stt.t
+          }
+        });
+      } else {
+        SL31ANIM = null;
+        if (btn) btn.innerHTML = '<i class="fa-solid fa-play"></i> RUN ANALISIS';
+        sl31Draw();
+        sl31UpdateUI();
+        if (typeof showToast === 'function') showToast('Analisis selesai · F kritis ' + sl31Fmt(crit.Fb, 2) + ' · ' + sl31Status(crit.Fb).t, 'success');
+        return;
+      }
+      SL31ANIM = requestAnimationFrame(frame);
+    }
+    SL31ANIM = requestAnimationFrame(frame);
+  }
+
+  /* ------------------------------- EKSPOR --------------------------------- */
+  function sl31PNG() {
+    const cv = document.getElementById('sl31Canvas');
+    if (!cv) return;
+    const out = document.createElement('canvas');
+    out.width = cv.width; out.height = cv.height;
+    SL31HIDE = false;
+    sl31DrawScene(out.getContext('2d'), out.width, out.height, SL31GEO || sl31Geo(SL31), SL31, {});
+    const a = document.createElement('a');
+    a.download = 'Penampang_Stabilitas_Lereng_' + new Date().toISOString().slice(0, 10) + '.png';
+    a.href = out.toDataURL('image/png');
+    a.click();
+    if (typeof showToast === 'function') showToast('Penampang diekspor sebagai PNG', 'success');
+  }
+
+  function sl31Word() {
+    const r = SL31RES;
+    if (!r || !r.crit) { if (typeof showToast === 'function') showToast('Belum ada hasil analisis', 'warning'); return; }
+    const rain = sl31Rain(SL31, r.geo);
+    const stt = sl31Status(r.Fb);
+    const now = new Date().toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' });
+    const critRows = [
+      ['F penentu (mekanisme kritis)', sl31Fmt(r.Fgov, 2), '≥ 1,50', r.Fgov >= 1.5],
+      ['F Bishop rotasi', sl31Fmt(r.Fb, 2), '≥ 1,50', r.Fb >= 1.5],
+      ['F Fellenius', sl31Fmt(r.Ff, 2), '≥ 1,30', r.Ff >= 1.3],
+      ['F Janbu', sl31Fmt(r.Fj, 2), '≥ 1,30', r.Fj >= 1.3],
+      ['F pseudo-statik', sl31Fmt(r.FbKh, 2), '≥ 1,10', r.FbKh >= 1.1],
+      ['Selisih Bishop–Janbu', sl31Fmt(Math.abs(r.Fb - r.Fj), 2), '≤ 0,35', Math.abs(r.Fb - r.Fj) <= 0.35],
+      ['r_u efektif', sl31Fmt(rain.ruEff, 2), '≤ 0,30', rain.ruEff <= 0.30],
+      ['Sudut lereng keseluruhan', sl31Fmt(r.geo.overallBeta, 1) + '°', '≤ 30°', r.geo.overallBeta <= 30],
+      ['Beban puncak q', sl31Fmt(SL31.q, 0) + ' kPa', '≤ 200 kPa', SL31.q <= 200],
+      ['F dangkal (infinite slope)', sl31Fmt(r.Fsh, 2), '≥ 1,30', r.Fsh >= 1.3]
+    ];
+
+    const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+      '<head><meta charset="utf-8"><title>Laporan Stabilitas Lereng Tab 31</title></head>' +
+      '<body style="font-family:Arial,sans-serif;padding:24px;">' +
+      '<div style="border-bottom:3px solid #10b981;padding-bottom:10px;margin-bottom:15px;">' +
+      '<h1 style="color:#0f172a;font-size:16pt;margin:0;">LAPORAN ANALISIS STABILITAS LERENG (TAB 31)</h1>' +
+      '<p style="color:#64748b;font-size:9pt;margin:4px 0 0;">Bendungan Tailing TSF Pad C Extension &bull; PT Bumi Suksesindo Tujuh Bukit &bull; Acuan SNI 8460:2017, SNI 8064:2016, GISTM 2020 &bull; ' + now + '</p></div>' +
+      '<h2 style="font-size:12pt;color:#0f766e;">1. Parameter Geometri dan Material</h2>' +
+      '<table width="100%" border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse;border-color:#cbd5e1;font-size:10pt;">' +
+      '<tr bgcolor="#f1f5f9"><th align="left">Parameter</th><th>Nilai</th></tr>' +
+      '<tr><td>Tinggi lereng H</td><td align="center">' + sl31Fmt(r.geo.H, 1) + ' m</td></tr>' +
+      '<tr><td>Sudut muka lereng β</td><td align="center">' + sl31Fmt(SL31.beta, 1) + '°</td></tr>' +
+      '<tr><td>Jumlah lift / lebar berm</td><td align="center">' + SL31.nLift + ' lift / ' + sl31Fmt(SL31.bermW, 1) + ' m</td></tr>' +
+      '<tr><td>Sudut lereng keseluruhan</td><td align="center">' + sl31Fmt(r.geo.overallBeta, 1) + '°</td></tr>' +
+      '<tr><td>Model tekanan pori</td><td align="center">' + (SL31.pore === 'ru' ? 'r_u = ' + sl31Fmt(rain.ruEff, 2) : 'MAT ' + sl31Fmt(rain.wtEff * 100, 0) + '% H') + '</td></tr>' +
+      '<tr><td>Beban puncak q</td><td align="center">' + sl31Fmt(SL31.q, 0) + ' kPa' + (SL31.qB > 0 ? ' (tapak ' + sl31Fmt(SL31.qB, 0) + ' m)' : '') + '</td></tr>' +
+      '<tr><td>Koefisien gempa k_h</td><td align="center">' + sl31Fmt(SL31.kh, 2) + '</td></tr>' +
+      '<tr><td>Hujan (intensitas / durasi)</td><td align="center">' + sl31Fmt(SL31.rainI, 0) + ' mm/jam / ' + sl31Fmt(SL31.rainDur, 1) + ' jam</td></tr>' +
+      '</table>' +
+      '<h2 style="font-size:12pt;color:#0f766e;margin-top:16px;">2. Profil Lapisan</h2>' +
+      '<table width="100%" border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse;border-color:#cbd5e1;font-size:10pt;">' +
+      '<tr bgcolor="#f1f5f9"><th align="left">Lapisan</th><th>t (m)</th><th>γ (kN/m³)</th><th>c′ (kPa)</th><th>φ′ (°)</th></tr>' +
+      SL31.layers.map(function (L) {
+        return '<tr><td>' + L.name + '</td><td align="center">' + (L.t >= 999 ? '∞' : L.t) + '</td><td align="center">' + sl31Fmt(L.g, 1) + '</td><td align="center">' + sl31Fmt(L.c, 0) + '</td><td align="center">' + sl31Fmt(L.phi, 0) + '</td></tr>';
+      }).join('') +
+      '</table>' +
+      '<h2 style="font-size:12pt;color:#0f766e;margin-top:16px;">3. Hasil Analisis Bidang Gelincir Kritis</h2>' +
+      '<table width="100%" border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse;border-color:#cbd5e1;font-size:10pt;">' +
+      '<tr bgcolor="#f1f5f9"><th align="left">Besaran</th><th>Nilai</th></tr>' +
+      '<tr><td>Pusat lingkaran kritis</td><td align="center">(' + sl31Fmt(r.xc, 1) + '; ' + sl31Fmt(r.yc, 1) + ') m</td></tr>' +
+      '<tr><td>Jari-jari R</td><td align="center">' + sl31Fmt(r.R, 1) + ' m</td></tr>' +
+      '<tr><td>Titik masuk / keluar</td><td align="center">' + sl31Fmt(r.xEntry, 1) + ' m / ' + sl31Fmt(r.xExit, 1) + ' m</td></tr>' +
+      '<tr><td>Kedalaman maksimum</td><td align="center">' + sl31Fmt(r.maxDepth, 1) + ' m (' + sl31Fmt(100 * r.maxDepth / r.geo.H, 0) + '% H)</td></tr>' +
+      '<tr><td>Jumlah irisan</td><td align="center">' + r.N + '</td></tr>' +
+      '<tr bgcolor="' + (r.Fb >= 1.5 ? '#d1fae5' : '#ffe4e6') + '"><td><b>F Bishop (statik)</b></td><td align="center"><b>' + sl31Fmt(r.Fb, 2) + '</b></td></tr>' +
+      '<tr><td>F Fellenius</td><td align="center">' + sl31Fmt(r.Ff, 2) + '</td></tr>' +
+      '<tr><td>F Janbu</td><td align="center">' + sl31Fmt(r.Fj, 2) + '</td></tr>' +
+      '<tr><td>F pseudo-statik (k_h ' + sl31Fmt(SL31.kh, 2) + ')</td><td align="center">' + sl31Fmt(r.FbKh, 2) + '</td></tr>' +
+      '<tr><td>F kering / F dengan hujan (rotasi)</td><td align="center">' + sl31Fmt(r.Fdry, 2) + ' / ' + sl31Fmt(r.Fb, 2) + '</td></tr>' +
+      '<tr><td>F dangkal (infinite slope)</td><td align="center">' + sl31Fmt(r.Fsh, 2) + '</td></tr>' +
+      '<tr><td>Mekanisme penentu</td><td align="center">' + r.gov + ' (F ' + sl31Fmt(r.Fgov, 2) + ')</td></tr>' +
+      '<tr><td>Status</td><td align="center"><b>' + stt.t + '</b></td></tr>' +
+      '</table>' +
+      '<h2 style="font-size:12pt;color:#0f766e;margin-top:16px;">4. Penilaian Sepuluh Kriteria</h2>' +
+      '<table width="100%" border="1" cellpadding="5" cellspacing="0" style="border-collapse:collapse;border-color:#cbd5e1;font-size:10pt;">' +
+      '<tr bgcolor="#f1f5f9"><th align="left">Kriteria</th><th>Nilai</th><th>Syarat</th><th>Status</th></tr>' +
+      critRows.map(function (x) {
+        return '<tr><td>' + x[0] + '</td><td align="center">' + x[1] + '</td><td align="center">' + x[2] + '</td><td align="center">' + (x[3] ? 'OK' : 'GAGAL') + '</td></tr>';
+      }).join('') +
+      '</table>' +
+      '<h2 style="font-size:12pt;color:#0f766e;margin-top:16px;">5. Kesimpulan</h2>' +
+      '<p style="font-size:10pt;">Lereng setinggi ' + sl31Fmt(r.geo.H, 1) + ' m pada sudut ' + sl31Fmt(SL31.beta, 1) + '° dengan ' + SL31.nLift + ' lift berada pada status <b>' + stt.t + '</b> ' +
+      'dengan F penentu ' + sl31Fmt(r.Fgov, 2) + ' (mekanisme ' + r.gov + '), F Bishop rotasi ' + sl31Fmt(r.Fb, 2) + ' dan F pseudo-statik ' + sl31Fmt(r.FbKh, 2) + '. Bidang gelincir penentu berpusat (' + sl31Fmt(r.xc, 1) + '; ' + sl31Fmt(r.yc, 1) + ') m, R ' + sl31Fmt(r.R, 1) + ' m, kedalaman ' + sl31Fmt(r.maxDepth, 1) + ' m.</p>' +
+      '<div style="margin-top:20px;border-top:2px solid #cbd5e1;padding-top:10px;font-size:9pt;color:#475569;">' +
+      '<b>Disetujui &amp; Diverifikasi Oleh:</b><br/><b>Ir. Mohamad Hartadi</b> &mdash; Civil &amp; Geotechnical Dam Safety Engineer &bull; Blog: newbieonline7.blogspot.com &bull; WA: 0822-3103-6047</div>' +
+      '</body></html>';
+
+    const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Laporan_Stabilitas_Lereng_Tab31_' + new Date().toISOString().slice(0, 10) + '.doc';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    if (typeof showToast === 'function') showToast('Laporan Word stabilitas lereng diunduh', 'success');
+  }
+
+  function sl31Init() {
+    if (SL31T) return;
+    sl31SyncInputs();
+    sl31Recalc(false);
+    SL31T = true;
+  }
+
+  window.sl31Set = sl31Set;
+  window.sl31LayerEdit = sl31LayerEdit;
+  window.sl31Preset = sl31Preset;
+  window.sl31Reset = sl31Reset;
+  window.sl31Run = sl31Run;
+  window.sl31Recalc = sl31Recalc;
+  window.sl31PNG = sl31PNG;
+  window.sl31Word = sl31Word;
+  window.sl31Init = sl31Init;
+  window.sl31Debug = function () {
+    if (!SL31RES || !SL31RES.crit) return null;
+    const r = SL31RES;
+    return {
+      Fb: r.Fb, Ff: r.Ff, Fj: r.Fj, N: r.N,
+      geo: { H: r.geo.H, crestX: r.geo.crestX, crestY: r.geo.crestY, toeX: r.geo.toeX, rightEnd: r.geo.rightEnd, pts: r.geo.pts },
+      circle: { xc: r.xc, yc: r.yc, R: r.R, xEntry: r.xEntry, xExit: r.xExit, maxDepth: r.maxDepth },
+      slices: r.m.slices.map(function (sl) { return { x: +sl.x.toFixed(2), h: +sl.h.toFixed(2), W: +sl.W.toFixed(1), u: +sl.u.toFixed(1), a: +(sl.alpha * 180 / Math.PI).toFixed(1), c: sl.c, phi: sl.phi }; })
+    };
+  };
+
+  // inisialisasi setelah DOM siap (tab tersembunyi tetap boleh menggambar)
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(sl31Init, 400); });
+  else setTimeout(sl31Init, 400);
+})();
+</script>
+
+</body>
 </html>
